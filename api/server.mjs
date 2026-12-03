@@ -36,7 +36,7 @@ async function readJson(req) {
 function shortText(value, max) { return typeof value === 'string' ? value.trim().slice(0, max) : ''; }
 
 async function generate(req, res) {
-  if (!API_KEY) return send(res, 503, { error:'还没有配置 TOKENHUB_API_KEY。请在 api/.env 中填写 API Key，然后重启服务。' });
+  if (!API_KEY) return send(res, 503, { error:'未配置 TOKENHUB_API_KEY。请在 api/.env 中填写并重启服务。' });
   const input = await readJson(req);
   const mode = ['auto','lyrics','instrumental'].includes(input.mode) ? input.mode : 'auto';
   const style = ['pop','rock','jazz','r&b','edm','ambient','folk','latin','k-pop','j-pop','house','gospel','lo-fi'].includes(input.style) ? input.style : 'pop';
@@ -50,7 +50,7 @@ async function generate(req, res) {
   let endpoint, payload;
 
   if (mode === 'lyrics') {
-    if (!lyrics) return send(res, 400, { error:'请先填写歌词。' });
+    if (!lyrics) return send(res, 400, { error:'歌词内容不能为空。' });
     endpoint = `${API_ROOT}/generation`;
     payload = { model:'mureka-music-v9', lyrics, prompt:[style, details, input.voice === 'any' ? '' : voice].filter(Boolean).join(', '), n:count };
     if (input.voice === 'male' || input.voice === 'female') payload.gender = input.voice;
