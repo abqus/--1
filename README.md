@@ -87,3 +87,45 @@ AI 工具帮助我整理思路和形成内容初稿；作业目标、项目背�
 我使用 WorkBuddy 和 ChatGPT 梳理作业要求、规划页面内容，并使用 DSH 协助编写交互演示脚本。模型结构、XOR 数据、训练步骤和展示方式对应老师提供的文件；PyTorch 与 TensorFlow 源文件保存在 `code/` 目录中，网页演示用于展示参数变化、预测结果和损失曲线。
 
 通过本次实验，可以观察参数如何参与前向计算、损失如何反映预测误差，以及梯度和优化器如何逐轮调整参数。交互页面将训练过程拆分展示，便于对照两种框架中的实现步骤。
+
+---
+
+# 人工智能概论 · 第 3 次作业：AI 音乐创作台
+
+## 作业页面与源码
+
+- 课程作业主页：[`index.html`](index.html)
+- 本次交互页面：[`homework-03.html`](homework-03.html)
+- Node.js 后端：[`api/server.mjs`](api/server.mjs)
+- API Key 配置模板：[`api/.env.example`](api/.env.example)
+
+## 任务与实现
+
+本次作业制作一个 AI 音乐生成网页。用户可以选择 AI 自动写词、输入自己的歌词或生成纯音乐，再设置曲风、情绪和编曲补充、人声倾向、目标时长及下载格式。页面向后端发送创作参数；后端调用 Mureka Music v9，收到结果后返回音频链接，网页提供试听和下载。
+
+作品使用现成的预训练音乐生成模型，不在本项目内训练音乐模型。输入歌词模式将歌词、曲风和人声倾向发送给模型；自动写词模式由模型根据主题提示生成歌词和歌曲；纯音乐模式生成没有人声的配乐。模型返回的链接为临时地址，生成结果应及时下载保存。
+
+## 本地运行与 API Key 配置
+
+1. 安装 Node.js 20 或更新版本。
+2. 将 `api/.env.example` 复制为 `api/.env`。
+3. 打开 `api/.env`，把 `TOKENHUB_API_KEY=` 等号右侧替换成 TokenHub 控制台中的 API Key。不要加引号，不要把真实 Key 写进 HTML、JavaScript 或 README。
+4. 在仓库根目录打开终端，运行 `node api/server.mjs`。
+5. 浏览器访问 `http://localhost:4173/homework-03.html`。
+
+`.gitignore` 已排除 `api/.env`，因此真实 Key 不会随常规 Git 提交上传。若曾经把 Key 粘贴到公开网页、聊天或仓库中，应到服务控制台撤销旧 Key 并创建新 Key。
+
+GitHub Pages 只能托管静态文件，不能安全保存服务端 API Key。要让 GitHub Pages 上的网页在线生成歌曲，需要将 `api/server.mjs` 部署到支持 Node.js 的服务，并在该服务的环境变量中设置 `TOKENHUB_API_KEY`。将 `homework-03.html` 脚本开头的 `API_BASE` 改为后端 HTTPS 地址，并在后端设置 `ALLOWED_ORIGIN=https://abqus.github.io`。在后端部署完成前，GitHub Pages 页面会显示“在线生成服务尚未连接”并停用生成按钮，不会出现看起来可用、实际必然报错的按钮。当前代码提供本地运行版本和跨域配置好的后端源码，尚未部署在线后端。
+
+## 功能边界与费用
+
+- Mureka Music v9 接口不提供精确歌曲时长控制。页面的时长选项会写入创作提示，实际时长由模型决定。
+- 自动写词接口使用曲风枚举；歌词模式支持歌词及自由格式的曲风、人声提示。页面的人声选项是性别倾向，不是特定歌手音色克隆。
+- MP3 使用默认音频链接；若接口同时返回 FLAC 链接，可以选择 FLAC。若没有 FLAC 链接，页面会回退到 MP3。
+- 生成请求会消耗 TokenHub 模型额度。生成首数可以选择 1 或 2；提交前应确认账户的服务状态和计费设置。
+
+## AI 协作与个人核对
+
+WorkBuddy 和 ChatGPT 用于梳理作业需求、页面结构与接口接入方案；DSH 协助编写网页交互脚本。页面表单、音乐生成 API 调用、环境变量配置和结果播放器组成作业实现。提交作业前，应在本地配置自己的 API Key 并实际生成、试听一首歌曲，再记录实际返回的时长、格式和运行情况。
+
+接口依据：腾讯云 TokenHub 的 [Mureka 音乐生成文档](https://cloud.tencent.com/document/product/1823/138805)。
