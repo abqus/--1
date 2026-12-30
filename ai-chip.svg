@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+<ellipse cx="62" cy="108" rx="35" ry="4" fill="#26332f" opacity=".09"/>
+<g stroke="#26332f" stroke-width="3.2" stroke-linecap="round">
+  <path d="M36 28 V15 M52 28 V15 M68 28 V15 M84 28 V15 M36 92 V105 M52 92 V105 M68 92 V105 M84 92 V105"/>
+  <path d="M28 36 H15 M28 52 H15 M28 68 H15 M28 84 H15 M92 36 H105 M92 52 H105 M92 68 H105 M92 84 H105"/>
+</g>
+<g fill="#dcb461" stroke="#26332f" stroke-width="1.4"><circle cx="36" cy="15" r="3.7"/><circle cx="52" cy="15" r="3.7"/><circle cx="68" cy="15" r="3.7"/><circle cx="84" cy="15" r="3.7"/><circle cx="36" cy="105" r="3.7"/><circle cx="52" cy="105" r="3.7"/><circle cx="68" cy="105" r="3.7"/><circle cx="84" cy="105" r="3.7"/><circle cx="15" cy="36" r="3.7"/><circle cx="15" cy="52" r="3.7"/><circle cx="15" cy="68" r="3.7"/><circle cx="15" cy="84" r="3.7"/><circle cx="105" cy="36" r="3.7"/><circle cx="105" cy="52" r="3.7"/><circle cx="105" cy="68" r="3.7"/><circle cx="105" cy="84" r="3.7"/></g>
+<rect x="28" y="28" width="64" height="64" rx="12" fill="#4b7488" stroke="#26332f" stroke-width="3"/>
+<rect x="36" y="36" width="48" height="48" rx="7" fill="#355c70" stroke="#a9c8ce" stroke-width="1.6"/>
+<text x="60" y="69" text-anchor="middle" font-family="Consolas,monospace" font-weight="700" font-size="29" fill="#faf3df">AI</text>
+<g fill="none" stroke="#e8c77d" stroke-width="2"><path d="M43 47 H48 M43 54 H46 M43 61 H48"/></g>
+</svg>

@@ -1,0 +1,34 @@
+/* 课程手记 · 页面贴纸与留白装饰
+   所有插图均为本站原创 SVG，位于 ink/stickers/。装饰层不参与鼠标事件与无障碍树。 */
+.bg-decor{display:none;position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+body{position:relative}
+body .shell{position:relative;z-index:2}
+.bg-decor .stk{position:absolute;display:block;height:auto;max-width:none;top:var(--top,0);left:var(--left,auto);width:var(--w,120px);transform:rotate(var(--r,0deg));transform-origin:center;filter:drop-shadow(0 5px 5px rgba(38,51,47,.13));pointer-events:none;user-select:none;opacity:1}
+.bg-decor .edge-l{left:max(5px,calc(50% - 700px + var(--dx,0px)))}
+.bg-decor .edge-r{right:max(5px,calc(50% - 700px + var(--dx,0px)))}
+
+/* 窄屏 / 平板 / 手机：贴纸排成两行，像夹在笔记里的贴纸页 */
+.sticker-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 0;position:relative;z-index:2;margin:-4px 0 8px;padding:0 4px}
+.sticker-strip .stk{display:block;flex:none;height:auto;max-width:none;width:var(--wd,72px);margin:var(--dy,0px) var(--mx,2px) 0;transform:rotate(var(--r,0deg));filter:drop-shadow(0 4px 4px rgba(38,51,47,.12));user-select:none;pointer-events:none}
+.sticker-strip.desk-hide{display:none}
+
+@media (min-width:1360px){
+  .bg-decor{display:block}
+}
+@media (max-width:1359px){
+  .sticker-strip.desk-hide{display:flex}
+  .sticker-strip .stk{width:var(--w,58px)}
+}
+@media (max-width:700px){
+  .sticker-strip{gap:1px 0;padding:0 1px;margin:-2px 0 6px}
+  .sticker-strip .stk{margin-top:calc(var(--dy,0px) * .8);margin-left:calc(var(--mx,2px) * .8);margin-right:calc(var(--mx,2px) * .8)}
+  .sticker-strip .stk{width:var(--w,54px)}
+  .page-index .sticker-strip.index-b .stk{width:calc(var(--w,54px) + 2px)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .bg-decor .stk,.sticker-strip .stk{transition:transform .35s ease}
+  .sticker-strip .stk:hover{transform:rotate(calc(var(--r,0deg) + 5deg)) scale(1.08)}
+}
+@media print{
+  .bg-decor,.sticker-strip{display:none!important}
+}

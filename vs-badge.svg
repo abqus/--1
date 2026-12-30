@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+<ellipse cx="62" cy="103" rx="37" ry="4" fill="#26332f" opacity=".1"/>
+<g transform="rotate(-6 60 62)">
+  <path d="M16 36 L88 26 L106 88 L34 99 Z" fill="#26332f" opacity=".15"/>
+  <path d="M13 32 L85 22 L103 84 L31 95 Z" fill="#a34632" stroke="#26332f" stroke-width="2.8" stroke-linejoin="round"/>
+  <path d="M37 30 L55 27 L99 82 L82 86 Z" fill="#4b7a80" stroke="#26332f" stroke-width="2.8" stroke-linejoin="round"/>
+  <path d="M20 38 L78 30" fill="none" stroke="#e8b7a0" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>
+  <path d="M42 35 L84 25" fill="none" stroke="#c0dfd6" stroke-width="2.2" stroke-linecap="round" opacity=".65"/>
+  <text x="56" y="71" text-anchor="middle" font-family="Impact,Arial Black,Consolas,sans-serif" font-style="italic" font-weight="900" font-size="31" fill="#fbf5e7" stroke="#26332f" stroke-width="1.5" paint-order="stroke">VS</text>
+  <circle cx="27" cy="39" r="2.5" fill="#dcb461"/><circle cx="92" cy="78" r="2.5" fill="#dcb461"/>
+</g>
+<path d="M98 20 l2.1 4.8 4.8 2.1 -4.8 2.1 -2.1 4.8 -2.1 -4.8 -4.8 -2.1 4.8 -2.1 Z" fill="#c18b48"/>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+<circle cx="60" cy="61" r="53" fill="#f8f1e1" opacity=".72"/>
+<path d="M24 36 L60 28" stroke="#2f666b" stroke-width="1.1" opacity=".28"/>
+<path d="M24 36 L60 49" stroke="#2f666b" stroke-width="1.1" opacity=".28"/>
+<path d="M24 36 L60 70" stroke="#2f666b" stroke-width="1.1" opacity=".28"/>
+<path d="M24 36 L60 91" stroke="#2f666b" stroke-width="1.1" opacity=".28"/>
+<path d="M24 60 L60 28" stroke="#2f666b" stroke-width="1.1" opacity=".28"/>
+<path d="M24 60 L60 49" stroke="#2f666b" stroke-width="1.1" opacity=".28"/>
+<path d="M24 60 L60 70" stroke="#2f666b" stroke-width="1.1" opacity=".28"/>
+<path d="M24 60 L60 91" stroke="#2f666b" stroke-width="1.1" opacity=".28"/>
+<path d="M24 84 L60 28" stroke="#2f666b" stroke-width="1.1" opacity=".28"/>
+<path d="M24 84 L60 49" stroke="#2f666b" stroke-width="1.1" opacity=".28"/>
+<path d="M24 84 L60 70" stroke="#2f666b" stroke-width="1.1" opacity=".28"/>
+<path d="M24 84 L60 91" stroke="#2f666b" stroke-width="1.1" opacity=".28"/>
+<path d="M24 100 L60 28" stroke="#2f666b" stroke-width="1.1" opacity=".28"/>
+<path d="M24 100 L60 49" stroke="#2f666b" stroke-width="1.1" opacity=".28"/>
+<path d="M24 100 L60 70" stroke="#2f666b" stroke-width="1.1" opacity=".28"/>
+<path d="M24 100 L60 91" stroke="#2f666b" stroke-width="1.1" opacity=".28"/>
+<path d="M60 28 L98 45" stroke="#2f666b" stroke-width="1.1" opacity=".28"/>
+<path d="M60 28 L98 79" stroke="#2f666b" stroke-width="1.1" opacity=".28"/>
+<path d="M60 49 L98 45" stroke="#2f666b" stroke-width="1.1" opacity=".28"/>
+<path d="M60 49 L98 79" stroke="#2f666b" stroke-width="1.1" opacity=".28"/>
+<path d="M60 70 L98 45" stroke="#2f666b" stroke-width="1.1" opacity=".28"/>
+<path d="M60 70 L98 79" stroke="#2f666b" stroke-width="1.1" opacity=".28"/>
+<path d="M60 91 L98 45" stroke="#2f666b" stroke-width="1.1" opacity=".28"/>
+<path d="M60 91 L98 79" stroke="#2f666b" stroke-width="1.1" opacity=".28"/>
+<circle cx="24" cy="36" r="8" fill="#2f666b" stroke="#26332f" stroke-width="2"/>
+<circle cx="21.8" cy="33.5" r="2" fill="#ffffff" opacity=".55"/>
+<circle cx="24" cy="60" r="8" fill="#568b80" stroke="#26332f" stroke-width="2"/>
+<circle cx="21.8" cy="57.5" r="2" fill="#ffffff" opacity=".55"/>
+<circle cx="24" cy="84" r="8" fill="#4b7488" stroke="#26332f" stroke-width="2"/>
+<circle cx="21.8" cy="81.5" r="2" fill="#ffffff" opacity=".55"/>
+<circle cx="24" cy="100" r="8" fill="#8fb3bf" stroke="#26332f" stroke-width="2"/>
+<circle cx="21.8" cy="97.5" r="2" fill="#ffffff" opacity=".55"/>
+<circle cx="60" cy="28" r="7" fill="#4b7488" stroke="#26332f" stroke-width="2"/>
+<circle cx="57.8" cy="25.5" r="2" fill="#ffffff" opacity=".55"/>
+<circle cx="60" cy="49" r="7" fill="#8fb3bf" stroke="#26332f" stroke-width="2"/>
+<circle cx="57.8" cy="46.5" r="2" fill="#ffffff" opacity=".55"/>
+<circle cx="60" cy="70" r="7" fill="#c18b48" stroke="#26332f" stroke-width="2"/>
+<circle cx="57.8" cy="67.5" r="2" fill="#ffffff" opacity=".55"/>
+<circle cx="60" cy="91" r="7" fill="#dbaab3" stroke="#26332f" stroke-width="2"/>
+<circle cx="57.8" cy="88.5" r="2" fill="#ffffff" opacity=".55"/>
+<circle cx="98" cy="45" r="8" fill="#c18b48" stroke="#26332f" stroke-width="2"/>
+<circle cx="95.8" cy="42.5" r="2" fill="#ffffff" opacity=".55"/>
+<circle cx="98" cy="79" r="8" fill="#dbaab3" stroke="#26332f" stroke-width="2"/>
+<circle cx="95.8" cy="76.5" r="2" fill="#ffffff" opacity=".55"/>
+<text x="24" y="115" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#465952">in</text>
+<text x="60" y="115" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#465952">hidden</text>
+<text x="98" y="115" text-anchor="middle" font-family="Consolas,monospace" font-size="8" fill="#465952">out</text>
+</svg>

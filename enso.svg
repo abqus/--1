@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+<circle cx="60" cy="62" r="53" fill="#f8f1e1" opacity=".5"/>
+<path d="M81 21 C101 31 112 55 103 79 C93 105 60 114 35 100 C12 87 4 57 19 36 C29 22 48 15 63 19 C70 21 76 25 81 31" fill="none" stroke="#283a36" stroke-width="8" stroke-linecap="round" opacity=".82"/>
+<path d="M88 28 C101 41 105 62 97 80 C86 102 57 108 37 96 C19 85 12 61 22 43" fill="none" stroke="#40534c" stroke-width="3.2" stroke-linecap="round" opacity=".55"/>
+<path d="M79 24 C71 22 64 21 57 22" fill="none" stroke="#f1eadb" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+<path d="M97 90 C104 80 109 68 109 56" fill="none" stroke="#e4dccb" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
+<g fill="#2d3f3b" opacity=".58"><circle cx="98" cy="99" r="2.2"/><circle cx="107" cy="78" r="1.5"/><circle cx="83" cy="108" r="1.1"/><circle cx="114" cy="92" r="1"/></g>
+<g transform="rotate(3 95 100)"><rect x="86" y="91" width="18" height="18" rx="3" fill="#a34632"/><text x="95" y="105" text-anchor="middle" font-family="KaiTi,STKaiti,SimSun,serif" font-size="13" fill="#fbf0d9">记</text></g>
+</svg>

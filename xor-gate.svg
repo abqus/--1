@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+<ellipse cx="62" cy="108" rx="35" ry="4" fill="#26332f" opacity=".09"/>
+<g stroke="#26332f" stroke-width="2.6" stroke-linecap="round">
+  <path d="M36 23 V32 M52 23 V32 M68 23 V32 M84 23 V32 M36 88 V97 M52 88 V97 M68 88 V97 M84 88 V97"/>
+  <path d="M22 39 H13 M22 53 H13 M22 67 H13 M22 81 H13 M98 46 H108 M98 74 H108"/>
+</g>
+<rect x="20" y="30" width="80" height="60" rx="12" fill="#26332f" stroke="#0f1b19" stroke-width="3"/>
+<rect x="25" y="35" width="70" height="50" rx="8" fill="none" stroke="#56736b" stroke-width="1.4"/>
+<circle cx="31" cy="60" r="4" fill="#26332f" stroke="#8fa79d" stroke-width="1.6"/>
+<text x="62" y="68" text-anchor="middle" font-family="Consolas,Courier New,monospace" font-weight="700" font-size="24" fill="#f3d68b">XOR</text>
+<g fill="#dcb461" stroke="#26332f" stroke-width="1.4"><circle cx="36" cy="23" r="3.2"/><circle cx="52" cy="23" r="3.2"/><circle cx="68" cy="23" r="3.2"/><circle cx="84" cy="23" r="3.2"/><circle cx="36" cy="97" r="3.2"/><circle cx="52" cy="97" r="3.2"/><circle cx="68" cy="97" r="3.2"/><circle cx="84" cy="97" r="3.2"/></g>
+<path d="M14 27 a10 10 0 0 1 10 -10" fill="none" stroke="#a34632" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
+<circle cx="105" cy="27" r="2.2" fill="#a34632" opacity=".75"/>
+</svg>
