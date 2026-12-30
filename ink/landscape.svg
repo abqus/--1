@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+<defs>
+<filter id="wash"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="4" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="36" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="2"/></filter>
+<linearGradient id="fade" x2="0" y2="1"><stop stop-color="#527481" stop-opacity=".05"/><stop offset="1" stop-color="#426575" stop-opacity=".4"/></linearGradient>
+</defs>
+<g filter="url(#wash)" fill="url(#fade)">
+<path d="M0 690 Q90 620 165 640 L260 480 300 545 380 390 440 520 490 495 570 640 680 695 800 750 0 900Z"/>
+<path d="M790 820 L920 715 1000 650 1050 680 1150 520 1200 570 1280 395 1330 500 1410 420 1480 590 1600 515 1600 900Z"/>
+<path opacity=".65" d="M0 770 L130 670 210 710 320 580 420 690 520 660 670 800 850 870 0 900Z"/>
+</g>
+<g fill="none" stroke="#526f7a" stroke-opacity=".17" stroke-width="3"><path d="M0 835 Q220 800 410 848 T820 846 T1200 832 T1600 800"/><path d="M60 862 Q300 835 530 875 T1000 865 T1550 847"/></g>
+</svg>

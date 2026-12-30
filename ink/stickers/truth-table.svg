@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+<ellipse cx="62" cy="107" rx="38" ry="4" fill="#26332f" opacity=".09"/>
+<g transform="rotate(-3 60 61)">
+  <rect x="13" y="14" width="96" height="88" rx="7" fill="#26332f" opacity=".12"/>
+  <rect x="10" y="11" width="96" height="88" rx="7" fill="#fbf5e7" stroke="#26332f" stroke-width="2.6"/>
+  <path d="M10 31 H106 V18 a7 7 0 0 0 -7 -7 H17 a7 7 0 0 0 -7 7 Z" fill="#a8cbc1" stroke="#26332f" stroke-width="2.2"/>
+  <text x="58" y="25" text-anchor="middle" font-family="Consolas,monospace" font-weight="700" font-size="10" fill="#26332f">x1  x2  |  XOR</text>
+  <g font-family="Consolas,monospace" font-size="12.5" font-weight="700" text-anchor="middle">
+    <rect x="16" y="47" width="84" height="12" rx="3" fill="#f1dfad"/><text x="58" y="56.5" fill="#26332f">0   0   |   0</text>
+    <rect x="16" y="61" width="84" height="12" rx="3" fill="#f0d7a4"/><text x="58" y="70.5" fill="#26332f">0   1   |   1</text>
+    <rect x="16" y="75" width="84" height="12" rx="3" fill="#f0d7a4"/><text x="58" y="84.5" fill="#26332f">1   0   |   1</text>
+    <rect x="16" y="89" width="84" height="8" rx="3" fill="#fbf5e7"/><text x="58" y="95.2" fill="#26332f">1   1   |   0</text>
+  </g>
+  <path d="M16 31 V98 M100 31 V98" fill="none" stroke="#93a69d" stroke-width="1.1" opacity=".5"/>
+  <g fill="none" stroke="#2f666b" stroke-width="1.5"><path d="M16.5 57 H100 M16.5 71 H100 M16.5 85 H100"/></g>
+</g>
+<circle cx="104" cy="24" r="3.4" fill="#a34632"/>
+</svg>

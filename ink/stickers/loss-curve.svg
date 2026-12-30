@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+<circle cx="60" cy="61" r="53" fill="#f8f1e1" opacity=".74"/>
+<g stroke="#9cb3a9" stroke-width="1" stroke-dasharray="2.5 4" opacity=".65"><path d="M25 46 H104 M25 66 H104 M25 86 H104"/></g>
+<g fill="none" stroke="#26332f" stroke-width="2.8" stroke-linecap="round"><path d="M24 20 V98 H108"/></g>
+<path d="M24 20 L19 29 L24 27 L29 29 Z" fill="#26332f"/><path d="M108 98 L99 93 L101 98 L99 103 Z" fill="#26332f"/>
+<path d="M31 30 C51 80 72 86 105 88" fill="none" stroke="#a34632" stroke-width="3.8" stroke-linecap="round"/>
+<g fill="#dcb461" stroke="#26332f" stroke-width="1.6"><circle cx="31" cy="30" r="4.5"/><circle cx="48" cy="61" r="4"/><circle cx="69" cy="80" r="3.6"/><circle cx="93" cy="87" r="3"/></g>
+<text x="35" y="22" font-family="Consolas,monospace" font-size="8.5" fill="#465952">loss</text>
+<text x="99" y="110" font-family="Consolas,monospace" font-size="8.5" fill="#465952">step</text>
+<path d="M95 34 l1.7 4 4 1.7 -4 1.7 -1.7 4 -1.7 -4 -4 -1.7 4 -1.7 Z" fill="#2f666b" opacity=".75"/>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+<circle cx="60" cy="61" r="53" fill="#f8f1e1" opacity=".74"/>
+<circle cx="59" cy="62" r="42" fill="#26332f" stroke="#0f1b19" stroke-width="3"/>
+<g fill="none" stroke="#516c65" stroke-width="1.1" opacity=".65"><circle cx="59" cy="62" r="36"/><circle cx="59" cy="62" r="31"/><circle cx="59" cy="62" r="26"/><circle cx="59" cy="62" r="21"/></g>
+<path d="M35 32 A39 39 0 0 1 73 25" fill="none" stroke="#a8cbc1" stroke-width="2.1" stroke-linecap="round" opacity=".6"/>
+<path d="M90 39 A38 38 0 0 1 95 60" fill="none" stroke="#6b9189" stroke-width="1.7" stroke-linecap="round" opacity=".55"/>
+<circle cx="59" cy="62" r="14" fill="#b94935" stroke="#26332f" stroke-width="2.4"/>
+<circle cx="59" cy="62" r="9.2" fill="none" stroke="#f1c784" stroke-width="1.4" opacity=".8"/>
+<circle cx="59" cy="62" r="4.1" fill="#fbf5e7" stroke="#26332f" stroke-width="2"/>
+<text x="59" y="65" text-anchor="middle" font-family="KaiTi,STKaiti,SimSun,serif" font-size="6.5" fill="#26332f">乐</text>
+<path d="M98 25 l2 4.5 4.5 2 -4.5 2 -2 4.5 -2 -4.5 -4.5 -2 4.5 -2 Z" fill="#c18b48"/>
+</svg>
