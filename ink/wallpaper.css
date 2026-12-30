@@ -210,3 +210,48 @@ body.page-battle .essay-end p b{color:#ffd49e!important}
   body.page-battle .mon .type .type-icon{width:14px;height:14px}
   body.page-battle .party-slot.suggested::after{content:"荐";position:absolute;z-index:1;top:-6px;right:-3px;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#e0654a;color:#fff8ee;font:700 10px/1 var(--serif);box-shadow:0 1px 3px rgba(0,0,0,.35);pointer-events:none}
 }
+
+
+/* ── 特性 / 道具：可触发的数值、彩色术语与说明浮层 ── */
+body.page-battle .fx-term{
+  color:#ffd27d!important;font-weight:800;text-decoration:underline!important;
+  text-decoration-style:dotted!important;text-decoration-thickness:1.5px!important;
+  text-decoration-color:rgba(255,210,125,.72)!important;text-underline-offset:3px;
+  cursor:help;border-radius:3px;outline:none;white-space:normal
+}
+body.page-battle .fx-term.item{
+  color:#8de7ff!important;text-decoration-color:rgba(141,231,255,.68)!important
+}
+body.page-battle .fx-term:hover,body.page-battle .fx-term:focus-visible{
+  color:#fff9eb!important;text-decoration-style:solid!important;
+  background:rgba(255,210,125,.13);box-shadow:0 0 0 2px rgba(255,210,125,.13)
+}
+body.page-battle .fx-term.item:hover,body.page-battle .fx-term.item:focus-visible{
+  color:#f2fcff!important;background:rgba(141,231,255,.13);box-shadow:0 0 0 2px rgba(141,231,255,.12)
+}
+body.page-battle .fx-used{
+  display:inline-block;margin-left:2px;padding:0 5px;border:1px solid rgba(141,231,255,.35);
+  border-radius:999px;color:#b6c5c9!important;font:700 10px/1.55 var(--ui,sans-serif);vertical-align:1px
+}
+body.page-battle .fx-status{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;color:#ffe7bb;font:600 11.5px/1.45 var(--ui,sans-serif)}
+body.page-battle .fx-status>span{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border:1px solid rgba(255,210,125,.33);border-radius:999px;background:rgba(255,210,125,.085)}
+body.page-battle .fx-status .fx-term{font-weight:800;text-underline-offset:2px}
+body.page-battle .battle-log .fx-term{white-space:normal}
+.fx-tip{
+  position:fixed;left:0;top:0;z-index:9999;max-width:min(320px,calc(100vw - 24px))!important;
+  padding:11px 14px 12px;border:1px solid rgba(255,210,125,.56);border-radius:11px;
+  background:rgba(8,20,28,.97);box-shadow:0 14px 36px rgba(0,0,0,.56);
+  color:#f4ecdc!important;font:14px/1.68 var(--ui,"Microsoft YaHei",sans-serif)!important;
+  opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .12s ease,transform .12s ease;
+  pointer-events:none!important;text-align:left;white-space:normal
+}
+.fx-tip.item{border-color:rgba(141,231,255,.58)}
+.fx-tip.show{opacity:1;visibility:visible;transform:translateY(0)}
+.fx-tip .fx-tip-kind{display:inline-block;margin-right:7px;padding:0 6px;border:1px solid currentColor;border-radius:999px;color:#ffd27d;font:700 10.5px/1.65 var(--mono,monospace);letter-spacing:.06em;vertical-align:1px}
+.fx-tip.item .fx-tip-kind{color:#8de7ff}
+.fx-tip strong{display:inline;color:#fff8ea;font-weight:800}
+.fx-tip p{margin:5px 0 0;color:#d9e4df;font:inherit;line-height:inherit;text-indent:0}
+@media(max-width:600px){
+  body.page-battle .fx-status{gap:5px}
+  body.page-battle .fx-status>span{padding:2px 7px}
+}
