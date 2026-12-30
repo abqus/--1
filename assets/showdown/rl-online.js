@@ -1,10 +1,11 @@
 /*
- * rl-online.js — 自动在对局中继续训练 RL 对手（浏览器内 REINFORCE + Adam）。
+ * rl-online.js — 自动在对局中继续训练双方共用的 RL 策略（浏览器内 REINFORCE + Adam）。
  *
- * 在线学习始终自动开启，没有手动开关：观察 RL 实际执行的动作 → 用对局结果和
- * 血量势能差构造奖励 → 一局结束后自动做一次小步策略梯度更新并写入 localStorage。
- * 规则评分模式下每局结束也会自动补一局 RL 自练并更新权重。
- * 原始离线策略始终保留为锚点，可一键重置；规则评分 AI 完全不受影响。
+ * 在线学习始终自动开启，没有手动开关：观察 RL 策略实际做出的动作（对手侧总是
+ * RL；玩家侧只记录你采纳的最高分推荐）→ 分别从执棋方视角用血量势能差和终局胜负
+ * 构造奖励 → 一局结束后把两侧轨迹汇总，做一次小步策略梯度更新并写入 localStorage。
+ * 规则评分模式下每局结束也会自动补一局 RL 自练并更新权重。两侧共用同一套权重，
+ * 所以一次更新同时改变对手的行动和给你的建议。原始离线策略保留为锚点，可一键重置。
  */
 (function (global) {
   'use strict';
@@ -97,15 +98,24 @@
   function notify() { if (typeof api.onChange === 'function') { try { api.onChange(); } catch (e) {} } }
 
   const teamFraction = (state, side) => state[side].team.reduce((s, p) => s + Math.max(0, p.hp) / p.maxhp, 0) / state[side].team.length;
-  // 从 RL 对手视角看的局面势能：对手队伍总血量占比 − 玩家队伍总血量占比。
-  const potential = (state) => teamFraction(state, 'foe') - teamFraction(state, 'player');
+  // 每个视角都用“己方队伍总血量占比 − 对方队伍总血量占比”作为局面势能。
+  const other = (side) => side === 'player' ? 'foe' : 'player';
+  const potential = (state, side) => teamFraction(state, side) - teamFraction(state, other(side));
+  const freshPending = () => ({ traj: { player: [], foe: [] }, cur: { player: null, foe: null }, before: { player: 0, foe: 0 } });
+
+  function settleSide(state, side) {
+    if (!pending || !pending.cur[side]) return;
+    let reward = potential(state, side) - pending.before[side];
+    if (state.ended) reward += state.winner === side ? 1 : (state.winner === other(side) ? -1 : 0);
+    pending.traj[side].push({ X: pending.cur[side].X, chosen: pending.cur[side].chosen, reward });
+    pending.cur[side] = null;
+    pending.before[side] = 0;
+  }
 
   function settle(state) {
-    if (!pending || !pending.cur) return;
-    let reward = potential(state) - pending.before;
-    if (state.ended) reward += state.winner === 'foe' ? 1 : (state.winner === 'player' ? -1 : 0);
-    pending.traj.push({ X: pending.cur.X, chosen: pending.cur.chosen, reward });
-    pending.cur = null;
+    if (!pending) return;
+    settleSide(state, 'player');
+    settleSide(state, 'foe');
     if (state.ended) finishEpisode(state);
   }
 
@@ -129,21 +139,31 @@
     }
   }
 
-  function updateFromEpisode(traj) {
-    const n = traj.length;
+  function updateFromTrajectories(groups) {
+    // 两个视角各自是一条轨迹；各自计算折扣回报，共享同一套参数与 Adam 状态。
+    let n = 0;
+    const allReturns = [];
+    const sequences = [];
+    for (const traj of groups) {
+      if (!traj || !traj.length) continue;
+      n += traj.length;
+      const returns = new Array(traj.length); let G = 0;
+      for (let t = traj.length - 1; t >= 0; t--) { G = traj[t].reward + GAMMA * G; returns[t] = G; allReturns.push(G); }
+      sequences.push({ traj, returns });
+    }
     if (!n) return false;
-    const returns = new Array(n); let G = 0;
-    for (let t = n - 1; t >= 0; t--) { G = traj[t].reward + GAMMA * G; returns[t] = G; }
-    const meanG = returns.reduce((a, b) => a + b, 0) / n;
-    const centered = returns.map((g) => g - meanG);
+    const meanG = allReturns.reduce((a, b) => a + b, 0) / n;
+    const centered = allReturns.map((g) => g - meanG);
     const varG = centered.reduce((a, b) => a + b * b, 0) / n;
     const firstGame = stats.games === 0;
     const baseline = firstGame ? meanG : stats.baseline;
     const scale = Math.sqrt(Math.max(0.04, firstGame ? varG : stats.variance));
     const grad = new Float64Array(TOTAL);
-    for (let t = 0; t < n; t++) {
-      const adv = clamp((returns[t] - baseline) / scale, -4, 4);
-      backpropGrad(POLICY, traj[t].X, traj[t].chosen, adv, grad);
+    for (const seq of sequences) {
+      for (let t = 0; t < seq.traj.length; t++) {
+        const adv = clamp((seq.returns[t] - baseline) / scale, -4, 4);
+        backpropGrad(POLICY, seq.traj[t].X, seq.traj[t].chosen, adv, grad);
+      }
     }
     const theta = toFlat(POLICY);
     let norm = 0;
@@ -179,32 +199,36 @@
   }
 
   function finishEpisode(state) {
-    const traj = pending ? pending.traj : [];
-    pending = null;
-    if (!traj.length) return;
+    const p = pending; pending = null;
+    if (!p) return;
+    const groups = [];
+    if (p.traj.player.length) groups.push(p.traj.player);
+    if (p.traj.foe.length) groups.push(p.traj.foe);
+    if (!groups.length) return;
     if (state.winner === 'foe') stats.wins++;
     else if (state.winner === 'player') stats.losses++;
     else stats.draws++;
-    updateFromEpisode(traj);
+    updateFromTrajectories(groups);
     save();
     notify();
   }
 
-  /** 记录 RL 对手实际执行的一手；内部会自动结清上一手的势能奖励。 */
-  function recordDecision(state, decision, forced) {
+  /** 记录共用策略实际做出的一手（side 默认 foe，兼容旧调用）；会自动结清该视角上一手的势能奖励。 */
+  function recordDecision(state, decision, forced, side) {
     if (!enabled || !decision || !state) return;
-    settle(state);
+    side = side === 'player' ? 'player' : 'foe';
+    if (!pending) pending = freshPending();
+    settleSide(state, side);
     if (state.ended) return;
-    const acts = AGENT.candidateActions(state, 'foe', !!forced);
+    const acts = AGENT.candidateActions(state, side, !!forced);
     const chosen = decision.kind === 'switch'
       ? acts.findIndex((a) => a.kind === 'switch' && a.index === decision.index)
       : acts.findIndex((a) => a.kind === 'move' && a.index === (typeof decision.moveIndex === 'number' ? decision.moveIndex : decision.index));
     if (chosen < 0) return;
-    const plan = global.ArchiveAI ? global.ArchiveAI.decide(state, 'foe') : null;
-    const X = AGENT.makeFeatureMatrix(state, 'foe', plan, acts);
-    if (!pending) pending = { traj: [], cur: null, before: 0 };
-    pending.before = potential(state);
-    pending.cur = { X, chosen };
+    const plan = global.ArchiveAI ? global.ArchiveAI.decide(state, side) : null;
+    const X = AGENT.makeFeatureMatrix(state, side, plan, acts);
+    pending.before[side] = potential(state, side);
+    pending.cur[side] = { X, chosen };
   }
 
   function abort() { pending = null; }
@@ -228,6 +252,7 @@
   load();
   api.enabled = enabled; api.storageOk = storageOk;
   api.recordDecision = recordDecision; api.settle = settle; api.abort = abort;
+  api.sides = ['player', 'foe'];
   api.setEnabled = setEnabled; api.reset = reset;
   global.RL_ONLINE = api;
 })(typeof window !== 'undefined' ? window : globalThis);

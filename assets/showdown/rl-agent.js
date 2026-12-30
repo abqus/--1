@@ -1,7 +1,8 @@
 /*
- * rl-agent.js — 作业四 RL 对手的共用特征与推理。
+ * rl-agent.js — 双方共用的 RL 策略特征与推理。
  * 训练脚本与网页使用同一份 makeFeatureMatrix，避免训练/推理特征漂移。
  * 网络结构：线性残差 + 单隐藏层 tanh，输出每个合法行动的 logit。
+ * 同一套权重同时用于对手行动和玩家侧推荐；规则评分只提供局面特征与数值解释。
  */
 (function (global) {
   'use strict';
@@ -127,7 +128,8 @@
       return Object.assign(base, { kind: a.kind, rlLogit: a.rlLogit, rlProb: a.rlProb, score: a.rlLogit, model: 'rl' });
     });
     const top = rankedPlans[0];
-    return Object.assign({}, top, { ranked: rankedPlans, model: 'rl', rlProbs: out.probs });
+    // heuristic 保留规则评分对同一局面的诊断（估算伤害、阵亡风险等），只用于解释，不参与选招。
+    return Object.assign({}, top, { ranked: rankedPlans, model: 'rl', rlProbs: out.probs, heuristic: plan });
   }
 
   global.RL_AGENT = { INPUT, HIDDEN, clamp, candidateActions, makeFeatureMatrix, softmax, infer, decide };

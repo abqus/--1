@@ -12,7 +12,7 @@
   </style>
   <link rel="stylesheet" href="ink/theme.css">
   <style id="battle3v3-style">
-/* homework-04 · 3v3 单打：Showdown 动画精灵、队伍栏与音乐开关 */
+/* homework-03 · 3v3 单打：Showdown 动画精灵、队伍栏与音乐开关 */
 body.page-battle .battle-tools{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 body.page-battle .music-btn{font-size:12px!important;letter-spacing:.06em!important;padding:8px 11px!important;white-space:nowrap}
 body.page-battle .music-btn[aria-pressed="true"]{border-color:var(--teal)!important;color:var(--teal)!important;background:rgba(45,93,96,.06)!important}
@@ -134,7 +134,7 @@ body.page-battle .online-box{gap:5px 10px}
   <div class="shell">
     <header class="topbar"><a class="brand" href="index.html">课程手记</a><nav class="nav" aria-label="页面导航"><a href="index.html">课程首页</a><a href="homework-01.html">作业一</a><a href="mlp-xor.html">作业二</a><a href="homework-03.html" aria-current="page">作业三</a><a href="#highlights">版本记录</a><a href="#reflection">探究手记</a></nav></header>
     <main>
-      <section class="hero"><div class="eyebrow">人工智能概论 · 课程作业 03</div><h1>宝可梦<span>对战决策实验室</span></h1><p>一场 3v3 单打的宝可梦对战。六只宝可梦随机分成两队，双方各派三只上场，每只都有独立的属性、特性、道具、努力值和四个招式。出招、换人与倒下后的强制上场，都按压缩包修正后的伤害口径和奖励评分决定；每次选择后，页面会写出评分依据与本回合记录。强化学习对手自动在线学习，每局结束都会更新权重。</p><div class="chips"><span class="chip">3v3 单打</span><span class="chip">RL 自动学习</span><span class="chip">压缩包评分</span><span class="chip">换人决策</span><span class="chip">伤害估算</span></div></section>
+      <section class="hero"><div class="eyebrow">人工智能概论 · 课程作业 03</div><h1>宝可梦<span>对战决策实验室</span></h1><p>一场 3v3 单打的宝可梦对战。六只宝可梦随机分成两队，双方各派三只上场，每只都有独立的属性、特性、道具、努力值和四个招式。出招、换人与倒下后的强制上场，都在同一个本地规则引擎里结算；伤害与先后手采用压缩包修正后的口径，出招建议与默认对手现在共用同一套强化学习策略网络，每局结束自动更新权重。双方同时决定、同时揭示：对手不知道你换上谁，你也不知道它会出什么招；双方同时换人则都不受伤。</p><div class="chips"><span class="chip">3v3 单打</span><span class="chip">RL 自动学习</span><span class="chip">压缩包评分</span><span class="chip">换人决策</span><span class="chip">伤害估算</span></div></section>
       
       <section class="board" aria-label="随机三对三单打对战">
 <div class="board-head"><div><div class="label" id="battle-mode-label">随机对战 · RL 对手 · 自动学习</div><div class="turn" id="turn-label">回合 1 · 3v3 单打</div></div><div class="battle-tools"><button class="action opp-btn" id="opponent-toggle" type="button" aria-pressed="true" title="当前：可在线学习的 RL 对手。点击切到压缩包规则评分，终局同样会自动更新 RL 权重。">对手 AI · RL 模型</button><span class="action learn-btn" id="learn-toggle" role="status" aria-pressed="true" title="自动开启，无需手动操作：每局结束都会更新一次 RL 权重并保存在本机。">在线学习 · 自动开启</span><button class="action music-btn" id="music-toggle" type="button" aria-pressed="false" title="宝可梦 Showdown · 对战音乐（音量 16%）">♪ 对战音乐 · 点击开启</button><button class="action primary" id="new-game" type="button">重新随机开局 ↻</button></div></div>
@@ -143,7 +143,7 @@ body.page-battle .online-box{gap:5px 10px}
           <article class="mon foe" id="foe-card"></article>
         </div>
         <div class="stage-grid">
-          <section class="panel"><div class="label">本回合行动</div><h3 id="action-title">建议出招</h3><div class="moves" id="moves"></div><p class="hint" id="action-hint">金色边框标出的是评分最高的招式。右侧写着伤害估算、先后手与风险成本；也可以点上方「待命」的队友主动换人，换人会消耗本回合。</p><div class="ending" id="ending"></div></section>
+          <section class="panel"><div class="label">本回合行动</div><h3 id="action-title">建议出招</h3><div class="moves" id="moves"></div><p class="hint" id="action-hint">金色边框标出的是推荐。「出招建议」和「默认对手」共用同一套 RL 策略网络；右侧同时写有 RL 偏好与规则特征，方便对照。也可以点上方「待命」的队友主动换人。</p><div class="ending" id="ending"></div></section>
           <aside class="panel"><div class="label">决策记录</div><h3>这一回合怎么看</h3><div class="reason" id="reason"></div><div class="battle-log" id="battle-log" aria-live="polite"></div></aside>
         </div>
       </section>
@@ -157,9 +157,9 @@ body.page-battle .online-box{gap:5px 10px}
         </div>
           <aside class="rl-brief" aria-label="强化学习对手说明">
             <div class="rl-seal">RL<br>默认对手</div>
-            <div><h3>浏览器里的强化学习小模型</h3><p>模型用 <b>REINFORCE</b> 在本地与规则 AI 练了 <b>8000 局</b>：输入 26 项局面特征，经 20 个隐藏单元给每个合法动作打分，取分数最高的一招或换人。固定种子复核 300 局：<b>胜 124 · 负 127 · 平 4</b>，另有 45 局到 200 步上限仍未分胜负；它与规则 AI 互有胜负，不是完整自博弈训练出来的强模型。<br>打开页面默认由 <b>RL 模型</b>出战，<b>在线学习自动开启且无需手动切换</b>：每局结束立刻用这局的胜负与血量变化做一次小步策略梯度更新，在本机微调它的 587 个权重并自动保存。点「对手 AI」可切回压缩包规则评分作对照；规则模式每局结束也会自动补一局 RL 自练并更新权重，所以每一局都不会白打。「清除在线学习记录」可随时退回随站附带的权重。</p><div class="online-box"><p class="online-status" id="online-status">在线学习自动开启：本局结束后会更新一次权重并保存在本机。</p><button type="button" class="learn-reset" id="learn-reset">清除在线学习记录</button></div></div>
+            <div><h3>浏览器里的强化学习小模型</h3><p>模型用 <b>REINFORCE</b> 在本地与规则 AI 练了 <b>8000 局</b>：输入 26 项局面特征，经 20 个隐藏单元给每个合法动作打分，取分数最高的一招或换人。固定种子复核 300 局：<b>胜 124 · 负 127 · 平 4</b>，另有 45 局到 200 步上限仍未分胜负；它与规则 AI 互有胜负，不是完整自博弈训练出来的强模型。<br>打开页面后，<b>对手行动和给你的出招、换人建议共用这 587 个权重</b>：轮到你时它从你的视角给合法动作打分，轮到对手时从对手视角打分。双方同时决定、同时揭示；你主动换人时对手只能针对换人前的场面定招，并不知道接替者，双方同时换人则都不受伤。<br><b>在线学习自动开启且无需手动切换</b>：每局结束立刻用这局的胜负与血量变化做一次小步策略梯度更新并自动保存，所以对手和给你的建议会一起变化。对手实际采用的招式，以及你实际采纳的最高分推荐，都会记入这次更新；你自由改选的别的招不会被冒充成策略的动作。点「对手 AI」可切回压缩包规则评分作对照（你的建议仍由 RL 给出）；规则模式每局结束也会自动补一局 RL 自练并更新权重。「清除在线学习记录」可随时退回随站附带的权重。</p><div class="online-box"><p class="online-status" id="online-status">在线学习自动开启：本局结束后会更新一次权重并保存在本机。</p><button type="button" class="learn-reset" id="learn-reset">清除在线学习记录</button></div></div>
           </aside>
-          <p class="note">网页里的对战是离线教学演示：出招、换人与强制上场的伤害估算和奖励评分，按压缩包修正后的 ps-play.js 移植到本地六只宝可梦的 3v3 规则，不连接 Pokémon Showdown 服务器；天气、太晶、场地等在本地未模拟的机制按中性处理。精灵动画与对战音乐素材取自 Pokémon Showdown；版本内容根据随附 CHANGELOG.md 整理。RL 初始权重来自随站附带的 <code>rl/train-rl.mjs</code> 与 <code>rl/training-report.json</code>，玩家侧的出招建议仍使用可解释的规则评分。双方仍有可战成员时，打到 200 回合按平局计。RL 在线学习自动运行、每局结束都会更新权重，只保存在你的浏览器内，不会上传对局或权重；「清除在线学习记录」可随时退回随站附带的权重。</p>
+          <p class="note">网页里的对战是离线教学演示：出招、换人与强制上场的伤害估算和奖励评分，按压缩包修正后的 ps-play.js 移植到本地六只宝可梦的 3v3 规则，不连接 Pokémon Showdown 服务器；天气、太晶、场地等在本地未模拟的机制按中性处理。精灵动画与对战音乐素材取自 Pokémon Showdown；版本内容根据随附 CHANGELOG.md 整理。RL 初始权重来自随站附带的 <code>rl/train-rl.mjs</code> 与 <code>rl/training-report.json</code>；默认对手与玩家侧推荐共用同一套 RL 策略，规则评分只作为输入特征和数值解释。双方的出招与主动换人都是先独立决定、再同时揭示；对手若也在该回合换人，则双方都不受伤。双方仍有可战成员时，打到 200 回合按平局计。RL 在线学习自动运行、每局结束都会更新权重，只保存在你的浏览器内，不会上传对局或权重；「清除在线学习记录」可随时退回随站附带的权重。</p>
       </section>
       <section class="essay" id="reflection" aria-labelledby="reflection-title">
         <div class="essay-head">
@@ -263,12 +263,14 @@ body.page-battle .online-box{gap:5px 10px}
       const mul=AI.typeMul(window.ArchiveAI.moves[toId(m.en)]?.type||'',o.types);
       return `预计伤害约 ${estimated(p,o,m)}，${labelMultiplier(mul)}`;
     }
+    /* 同一套 RL 权重同时负责对手行动与玩家侧推荐；只有切成“规则评分对照”时对手才改用 ArchiveAI。 */
+    function sideUsesRL(side){return rlReady&&(side==='player'||opponentMode==='rl')}
     function aiPlan(side){
-      if(side==='foe'&&opponentMode==='rl'&&rlReady)return window.RL_AGENT.decide(state,'foe',window.RL_POLICY,false);
+      if(sideUsesRL(side))return window.RL_AGENT.decide(state,side,window.RL_POLICY,false);
       return AI.decide(state,side);
     }
     function aiForced(side){
-      if(side==='foe'&&opponentMode==='rl'&&rlReady)return window.RL_AGENT.decide(state,'foe',window.RL_POLICY,true);
+      if(sideUsesRL(side))return window.RL_AGENT.decide(state,side,window.RL_POLICY,true);
       return AI.forcedSwitch(state,side);
     }
     function planTag(plan){
@@ -314,16 +316,37 @@ body.page-battle .online-box{gap:5px 10px}
       const el=document.querySelector('#reason');
       if(state.ended){el.innerHTML='<b>本局已经收场。</b> 右侧留着这一局的行动记录；点「重新随机开局」可以换两队宝可梦再打三场单打。';return}
       const p=active('player'),o=active('foe');
+      const policyText=q=>q.model==='rl'
+        ? `RL 策略打分 ${q.score.toFixed(2)}，该动作的偏好 ${Math.round((q.rlProb||0)*100)}%`
+        : `规则评分 ${q.score.toFixed(2)} 分`;
       if(state.awaitingSwitch){
         const fainted=active('player'),pick=state.forced;
-        if(pick){const t=pick.target;el.innerHTML=`<b>需要换人。</b> ${fainted.name}已经倒下，换人不消耗回合。按「换上后的输出 − 对手对它的风险 × 自身价值」评分，建议换上 <b>${t.name}</b>：对 ${o.name} 最高约 ${pick.threatDmg} 点伤害，接下对手最猛一招约 ${pick.incomingDmg} 点、预计剩 ${Math.max(0,t.hp-pick.incomingDmg)} / ${t.maxhp} HP（评分 ${pick.score.toFixed(2)}）。点上方金色边框的队伍位即可换上。`;return}
+        if(pick){
+          const t=pick.target,h=pick.heuristic||pick,isRL=pick.model==='rl';
+          if(isRL){
+            el.innerHTML=`<b>需要换人。</b> ${fainted.name}已经倒下，换人不消耗回合。RL 策略在存活队友里给 <b>${t.name}</b> 打分最高（${policyText(pick)}）。<br>规则特征供参考：${t.name}上场后对 ${o.name} 最高约 ${pick.threatDmg} 点伤害，接下对手最猛一招约 ${pick.incomingDmg} 点、预计剩 ${Math.max(0,t.hp-pick.incomingDmg)} / ${t.maxhp} HP。点上方金色边框的队伍位即可换上。`;
+          }else{
+            el.innerHTML=`<b>需要换人。</b> ${fainted.name}已经倒下，换人不消耗回合。按「换上后的输出 − 对手对它的风险 × 自身价值」评分，建议换上 <b>${t.name}</b>：对 ${o.name} 最高约 ${pick.threatDmg} 点伤害，接下对手最猛一招约 ${pick.incomingDmg} 点、预计剩 ${Math.max(0,t.hp-pick.incomingDmg)} / ${t.maxhp} HP（评分 ${pick.score.toFixed(2)}）。点上方金色边框的队伍位即可换上。`;
+          }
+          return;
+        }
         el.innerHTML=`<b>需要换人。</b> ${fainted.name}已经倒下，请从上方我方队伍里点一只待命宝可梦上场，再继续下一回合。`;return;
       }
       const plan=state.plan;
       if(!plan){el.textContent='暂无可评估的行动。';return}
+      const isRL=plan.model==='rl',h=plan.heuristic||plan;
+      const chosenHeuristic=h&&h.ranked?h.ranked.find(q=>q.kind===plan.kind&&(plan.kind==='switch'?q.index===plan.index:q.moveIndex===plan.moveIndex)):null;
+      const hScore=chosenHeuristic?chosenHeuristic.score:null;
+      const modelLine=isRL
+        ? `RL 策略打分 ${plan.score.toFixed(2)}，在该局面的动作偏好 ${Math.round((plan.rlProb||0)*100)}%`
+        : `${plan.score.toFixed(2)} 分`;
       if(plan.kind==='switch'){
         const t=plan.target,risk=plan.incomingDmg;
-        el.innerHTML=`<b>评分建议换上 ${t.name}。</b> 这是按压缩包修正后的口径逐项打分后的最高项（${plan.score.toFixed(2)} 分）。<br>${t.name}上场后打 ${o.name} 最高约 ${plan.threatDmg} 点；对手当前最猛的一招如果打在 ${t.name} 身上约 ${risk} 点，估计还能剩 ${Math.max(0,t.hp-risk)} / ${t.maxhp} HP。${plan.threatDmg>=o.hp?'换上后有希望反手击倒对手。':''}<br>换人要交出这一回合的出手权，评分里已扣掉这段代价（${plan.freeTurn.toFixed(2)} 分）；留在场上按最优招式约 ${plan.bestMoveScore===null?'无可用招式':plan.bestMoveScore.toFixed(2)+' 分'}，换人约 ${plan.score.toFixed(2)} 分。<br>点上方金色边框的「${t.name}」即可换上，它会在本回合先吃对手一招；也可以不采纳，直接选招式留场。`;
+        if(isRL){
+          el.innerHTML=`<b>RL 建议换上 ${t.name}。</b> 这是与对手同一套策略网络给出的最高分行动（${modelLine}）。<br>规则特征供参考：${t.name}上场后打 ${o.name} 最高约 ${plan.threatDmg} 点；对手当前最猛的一招如果打在 ${t.name} 身上约 ${risk} 点，估计还能剩 ${Math.max(0,t.hp-risk)} / ${t.maxhp} HP。${plan.threatDmg>=o.hp?'换上后有希望反手击倒对手。':''}<br>两种口径只作解释：规则评分里留场最优招式约 ${h&&h.bestMoveScore!==null&&h.bestMoveScore!==undefined?h.bestMoveScore.toFixed(2)+' 分':'不可用'}，换上这条约 ${hScore===null?'不可用':hScore.toFixed(2)+' 分'}；RL 最终选择换上，是它从对局反馈里学到的偏好。<br>点上方金色边框的「${t.name}」即可换上，它会先吃对手本回合已经决定的招式；也可以不采纳，直接选招式留场。`;
+        }else{
+          el.innerHTML=`<b>规则评分建议换上 ${t.name}。</b> 这是按压缩包修正后的口径逐项打分后的最高项（${plan.score.toFixed(2)} 分）。<br>${t.name}上场后打 ${o.name} 最高约 ${plan.threatDmg} 点；对手当前最猛的一招如果打在 ${t.name} 身上约 ${risk} 点，估计还能剩 ${Math.max(0,t.hp-risk)} / ${t.maxhp} HP。${plan.threatDmg>=o.hp?'换上后有希望反手击倒对手。':''}<br>换人要交出这一回合的出手权，评分里已扣掉这段代价（${plan.freeTurn.toFixed(2)} 分）；留在场上按最优招式约 ${plan.bestMoveScore===null?'无可用招式':plan.bestMoveScore.toFixed(2)+' 分'}，换人约 ${plan.score.toFixed(2)} 分。<br>点上方金色边框的「${t.name}」即可换上，它会在本回合先吃对手一招；也可以不采纳，直接选招式留场。`;
+        }
         return;
       }
       const m=p.moves[plan.moveIndex];
@@ -331,18 +354,21 @@ body.page-battle .online-box{gap:5px 10px}
       let body='';
       if(m.power){
         const mul=typeMul(m.type,o),multihit=m.en==='Scale Shot'?'，多段按平均 3.1 段折算':'';
-        body=`${m.type}属性，按官方招式数据估算约 <b>${plan.dmg}</b> 点伤害（属性一致、道具、特性、会心期望${multihit}都已计入）；${labelMultiplier(mul)}。`;
-        if(plan.willKO)body+=` 这一击的期望足以击倒 ${o.name}，直接拿到击倒收益。`;else if(plan.maybeKO)body+=` ${o.name}已进入残血区间，此招达到其当前 HP 的七成，评分给予“很可能收残”加分。`;
-        if(plan.iDie)body+=` <b>但对手有先于此招的行动能击倒 ${p.name}，本回合这招实际打不出来，伤害收益记 0 并计入倒下成本。</b>`;
-        if(plan.note==='contact-recoil')body+=` 它是接触招式，会触发对手粗糙皮肤的反伤，评分已扣掉这部分代价。`;
-        if(m.en==='Sucker Punch')body+=` 突袭需要对手先选攻击招式；评分按对手可能换人或出变化招的概率打了折。`;
+        body=`${m.type}属性，规则模型估算约 <b>${plan.dmg}</b> 点伤害（属性一致、道具、特性、会心期望${multihit}都已计入）；${labelMultiplier(mul)}。`;
+        if(plan.willKO)body+=` 这一击的期望足以击倒 ${o.name}。`;else if(plan.maybeKO)body+=` ${o.name}已进入残血区间，此招达到其当前 HP 的七成。`;
+        if(plan.iDie)body+=` <b>规则估算同时提示：对手有先于此招的行动能击倒 ${p.name}，这招可能打不出来并要付倒下成本。</b>`;
+        if(plan.note==='contact-recoil')body+=` 它是接触招式，对手粗糙皮肤的反伤已计入规则特征。`;
+        if(m.en==='Sucker Punch')body+=` 突袭需要对手先选攻击招式；规则特征按对手可能换人或出变化招的概率打了折。`;
       }else if(plan.utilityTag==='setup'){
-        body=`剑舞把攻击提高 2 级，评分会乘以对手可能换人的窗口价值，并检查自身能否撑住、能否先手。`;
+        body=`剑舞把攻击提高 2 级；规则特征会参考对手可能换人的窗口价值、自身能否撑住与先后手。`;
       }else if(plan.utilityTag==='heal'){
-        body=`回复类招式的价值取决于当前血量比例；残血时使用能把自己拉回安全线。`;
-      }else if(plan.utilityTag==='setup(x)'){body=`强化看似能涨攻击，但当前对手能击倒或更快，评分已把失败风险与战略价值成本扣掉；如果它仍排第一，说明其余选项更差。`;}
+        body=`回复类招式的规则特征取决于当前血量比例；残血时使用能把自己拉回安全线。`;
+      }else if(plan.utilityTag==='setup(x)'){body=`强化看似能涨攻击，但规则特征会扣掉失败风险与战略价值成本。`;}
       const order=p.stats.spe>=o.stats.spe?'我方基础速度更快':'对手基础速度更快';
-      el.innerHTML=`评分最高的是 <b>${m.name}</b>（${plan.score.toFixed(2)} 分）。${body}<br>先后手：${order}（${p.stats.spe} 对 ${o.stats.spe}）；此招先制度 ${plan.priority>0?'+'+plan.priority:plan.priority}。对手 ${o.name} 当前打 ${p.name} 最高约 ${plan.oppDmg} 点${plan.oppKO?'，已够击倒我方':''}；评分按对手能否先打出这招来扣风险。<br>对手场上：<b>${o.name}</b>（剩 ${o.hp} / ${o.maxhp} HP，${aliveCount('foe')} 只可战）。`;
+      const lead=isRL
+        ? `RL 建议出招：<b>${m.name}</b>（${modelLine}）。这套网络与默认对手共用权重，只把规则评分当作输入特征之一。`
+        : `规则评分最高的是 <b>${m.name}</b>（${plan.score.toFixed(2)} 分）。`;
+      el.innerHTML=`${lead}<br>${body}<br>先后手：${order}（${p.stats.spe} 对 ${o.stats.spe}）；此招先制度 ${plan.priority>0?'+'+plan.priority:plan.priority}。规则特征：对手 ${o.name} 当前打 ${p.name} 最高约 ${h.oppDmg} 点${h.oppKO?'，已够击倒我方':''}。<br>对手场上：<b>${o.name}</b>（剩 ${o.hp} / ${o.maxhp} HP，${aliveCount('foe')} 只可战）。`;
     }
 
     function renderBars(){
@@ -368,8 +394,8 @@ body.page-battle .online-box{gap:5px 10px}
       const top=canAct&&plan&&plan.kind==='move'?plan.moveIndex:-1;
       document.querySelector('#moves').innerHTML=pa.moves.map((m,i)=>`<button type="button" class="move ${i===top?'recommended':''}" data-move="${i}" data-type="${m.type}" ${canAct?'':'disabled'}><span class="move-icon" aria-hidden="true"><i class="type-icon"></i></span><span class="move-box"><span class="move-name">${m.name}</span><span class="move-data"><span class="move-power">威力 <b>${m.power||'—'}</b></span><span class="move-cat">${m.cat}</span></span><span class="move-en">${m.en}</span></span></button>`).join('');
       if(canAct)document.querySelectorAll('[data-move]').forEach(b=>b.addEventListener('click',()=>playMove(Number(b.dataset.move))));
-      document.querySelector('#action-title').textContent=state.ended?'本局收场':state.awaitingSwitch?'换人上场':plan&&plan.kind==='switch'?'建议换人':'建议出招';
-      document.querySelector('#action-hint').textContent=state.ended?'这一局已经结束。右侧留下了行动记录，可以重新随机开局再来一场。':state.awaitingSwitch?`${forced?`评分建议换上「${forced.target.name}」，金色边框已经标出；也可以`:''}从上方点一只待命的宝可梦换上，换人不消耗回合。`:plan&&plan.kind==='switch'?`评分建议换上「${plan.target.name}」：它接招与反打的总账更好。点上方金色边框的推荐队伍位即可换人；也可以无视建议，直接选一个招式留在场上。`:`金色边框标出的是评分最高的招式${plan&&plan.kind==='move'?`「${pa.moves[plan.moveIndex].name}」`:''}。右侧写了伤害估算与先后手依据；也可以点上方「待命」的队友主动换人，换人会消耗本回合。`;
+      document.querySelector('#action-title').textContent=state.ended?'本局收场':state.awaitingSwitch?'换人上场':(plan&&plan.model==='rl'?'RL ':'')+(plan&&plan.kind==='switch'?'建议换人':'建议出招');
+      document.querySelector('#action-hint').textContent=state.ended?'这一局已经结束。右侧留下了行动记录，可以重新随机开局再来一场。':state.awaitingSwitch?`${forced?`${forced.model==='rl'?'RL 策略':'规则评分'}建议换上「${forced.target.name}」，金色边框已经标出；也可以`:''}从上方点一只待命的宝可梦换上，换人不消耗回合。`:plan&&plan.kind==='switch'?`${plan.model==='rl'?'RL 策略':'规则评分'}建议换上「${plan.target.name}」，点上方金色边框的队伍位即可换人；也可以无视建议，直接选一个招式留在场上。换人时对手已经提前定好招式，但它并不知道你会换上谁；若对手也选择换人，双方都不受伤。`:`金色边框是${plan&&plan.model==='rl'?'与对手共用权重、当前得分最高的招式':'评分最高的招式'}${plan&&plan.kind==='move'?`「${pa.moves[plan.moveIndex].name}」`:''}。右侧有 RL 偏好与规则数值；也可以点上方「待命」的队友主动换人。出招与换人都是双方先决定，再一起揭示。`;
       renderBars();reason();renderLog();
       const ending=document.querySelector('#ending');
       if(state.ended){
@@ -438,6 +464,9 @@ body.page-battle .online-box{gap:5px 10px}
       if(state.ended||state.awaitingSwitch)return;
       const p=active('player'),f=active('foe'),m=p.moves[index];
       if(!m||p.hp<=0||f.hp<=0)return;
+      /* 只有你实际采纳了 RL 的最高分招式，这一手才算作策略在玩家侧的真实动作。 */
+      const advice=aiPlan('player');
+      if(onlineReady&&opponentMode==='rl'&&advice&&advice.model==='rl'&&advice.kind==='move'&&advice.moveIndex===index)window.RL_ONLINE.recordDecision(state,advice,false,'player');
       const action=chooseFoeAction();
       if(!action)return;
       if(action.kind==='switch'){
@@ -457,18 +486,30 @@ body.page-battle .online-box{gap:5px 10px}
       const outgoing=active('player'),target=state.player.team[index];
       if(!target||target.hp<=0)return;
       if(state.awaitingSwitch){
+        const advice=aiForced('player');
+        /* 真人对局中，强制换人只用于界面建议，不计入策略轨迹；完整自博弈里双方都按策略换人，才记录这一手。 */
+        if(onlineReady&&shadowTraining&&advice&&advice.model==='rl'&&advice.index===index)window.RL_ONLINE.recordDecision(state,advice,true,'player');
         state.player.active=index;state.awaitingSwitch=false;state.lastMove.player=undefined;
         log(`我方派出了${target.name}。`);render();return;
       }
       if(outgoing.hp<=0)return;
+      /* 你按下推荐换上时，这一手也是共用策略在玩家侧真正执行的动作；在换人前局面记录。 */
+      const advice=aiPlan('player');
+      if(onlineReady&&opponentMode==='rl'&&advice&&advice.model==='rl'&&advice.kind==='switch'&&advice.index===index)window.RL_ONLINE.recordDecision(state,advice,false,'player');
+      /* 真正的同时决策：先在“换人前”的局面为对手定招，再揭示我方换上了谁。
+         对手看不到接替者；双方同时换人则谁都不挨打。 */
+      const committed=chooseFoeAction();
+      if(!committed)return;
       outgoing.boost=0;
       log(`我方收回${outgoing.name}，换上了${target.name}。`);
       state.player.active=index;state.lastMove.player=undefined;
-      /* 我方主动换人时，对手趁换人空隙出招，不再跟着换人，避免双方无限互切。 */
-      const foe=active('foe'),after=aiPlan('foe'),bestMove=after&&after.ranked.find(o=>o.kind==='move');
-      const enemy=bestMove?foe.moves[bestMove.moveIndex]:foe.moves.reduce((a,b)=>estimated(foe,target,b)>estimated(foe,target,a)?b:a,foe.moves[0]);
-      if(after&&after.model==='rl'&&bestMove&&onlineReady)window.RL_ONLINE.recordDecision(state,bestMove,false);
-      log(`对手选择 ${enemy.name}（${after&&after.model==='rl'?'RL 模型在换人空档选择攻击招式，':''}${choiceReason(foe,target,enemy)}）。`);
+      if(committed.kind==='switch'){
+        foeSwitchIn(committed.index);
+        log('双方同时换人，本回合不造成伤害。');
+        finishTurn();return;
+      }
+      const foe=active('foe'),enemy=committed.move;
+      log(`对手选择 ${enemy.name}（${planTag(committed.plan)}，${choiceReason(foe,target,enemy)}）。`);
       useMove('foe',enemy);finishTurn();
     }
 
@@ -497,10 +538,9 @@ body.page-battle .online-box{gap:5px 10px}
           if(!choice)break;
           if(choice.kind==='switch')switchPlayer(choice.index);else playMove(choice.moveIndex);
           if(state.awaitingSwitch){
-            const next=state.player.team.findIndex(p=>p.hp>0);
-            if(next<0)break;
-            state.player.active=next;state.awaitingSwitch=false;state.lastMove.player=undefined;
-            log(`我方派出了${state.player.team[next].name}。`);
+            const next=aiForced('player');
+            if(!next||next.kind!=='switch')break;
+            switchPlayer(next.index);
           }
           guard++;
         }
