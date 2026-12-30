@@ -1,0 +1,462 @@
+{
+  "episodes": [
+    {
+      "ep": 1,
+      "trainWinrate": 0,
+      "avgSteps": 13,
+      "baseline": -0.04618421652101722,
+      "seconds": 0.018
+    },
+    {
+      "ep": 400,
+      "trainWinrate": 0.3,
+      "avgSteps": 17.64,
+      "baseline": -0.6254993145639914,
+      "seconds": 1.464
+    },
+    {
+      "ep": 800,
+      "trainWinrate": 0.385,
+      "avgSteps": 26.49,
+      "baseline": -0.05291035637904283,
+      "seconds": 5.719
+    },
+    {
+      "ep": 1200,
+      "trainWinrate": 0.365,
+      "avgSteps": 30.576666666666668,
+      "baseline": -0.0030185473814354977,
+      "seconds": 9.526
+    },
+    {
+      "ep": 1600,
+      "trainWinrate": 0.365,
+      "avgSteps": 32.525,
+      "baseline": -0.3095154031926051,
+      "seconds": 13.452
+    },
+    {
+      "ep": 2000,
+      "trainWinrate": 0.33,
+      "avgSteps": 34.4125,
+      "baseline": -0.0040548912534112,
+      "seconds": 17.902
+    },
+    {
+      "ep": 2400,
+      "trainWinrate": 0.37,
+      "avgSteps": 35.139583333333334,
+      "baseline": -0.21108238335677618,
+      "seconds": 22.001
+    },
+    {
+      "ep": 2800,
+      "trainWinrate": 0.425,
+      "avgSteps": 35.854285714285716,
+      "baseline": 0.20793357523191563,
+      "seconds": 26.44
+    },
+    {
+      "ep": 3200,
+      "trainWinrate": 0.315,
+      "avgSteps": 36.3721875,
+      "baseline": -0.4101763616196017,
+      "seconds": 30.85
+    },
+    {
+      "ep": 3600,
+      "trainWinrate": 0.3,
+      "avgSteps": 37.79611111111111,
+      "baseline": -0.20162725815810068,
+      "seconds": 35.646
+    },
+    {
+      "ep": 4000,
+      "trainWinrate": 0.37,
+      "avgSteps": 38.4225,
+      "baseline": -0.08792847946370032,
+      "seconds": 40.066
+    },
+    {
+      "ep": 4400,
+      "trainWinrate": 0.335,
+      "avgSteps": 38.49590909090909,
+      "baseline": -0.2375915148618409,
+      "seconds": 44.592
+    },
+    {
+      "ep": 4800,
+      "trainWinrate": 0.33,
+      "avgSteps": 38.689791666666665,
+      "baseline": 0.0547781738648993,
+      "seconds": 49.068
+    },
+    {
+      "ep": 5200,
+      "trainWinrate": 0.335,
+      "avgSteps": 39.082884615384614,
+      "baseline": 0.0691934638036524,
+      "seconds": 53.631
+    },
+    {
+      "ep": 5600,
+      "trainWinrate": 0.365,
+      "avgSteps": 39.60339285714286,
+      "baseline": 0.09051769986536465,
+      "seconds": 58.894
+    },
+    {
+      "ep": 6000,
+      "trainWinrate": 0.385,
+      "avgSteps": 39.95666666666666,
+      "baseline": 0.19464774268508006,
+      "seconds": 63.974
+    },
+    {
+      "ep": 6400,
+      "trainWinrate": 0.41,
+      "avgSteps": 40.37421875,
+      "baseline": 0.035761888602307515,
+      "seconds": 68.911
+    },
+    {
+      "ep": 6800,
+      "trainWinrate": 0.33,
+      "avgSteps": 40.75955882352941,
+      "baseline": -0.03784114677294685,
+      "seconds": 73.919
+    },
+    {
+      "ep": 7200,
+      "trainWinrate": 0.34,
+      "avgSteps": 40.74069444444444,
+      "baseline": 0.05926212001490763,
+      "seconds": 78.275
+    },
+    {
+      "ep": 7600,
+      "trainWinrate": 0.315,
+      "avgSteps": 41.01802631578948,
+      "baseline": -0.19120770774393234,
+      "seconds": 83.062
+    },
+    {
+      "ep": 8000,
+      "trainWinrate": 0.355,
+      "avgSteps": 40.9455,
+      "baseline": -0.005476677699796657,
+      "seconds": 87.326
+    }
+  ],
+  "trainedEpisodes": 8000,
+  "seed": 20261222,
+  "reward": "势能塑形 = 双方队伍血量差变化；终局胜+1/负-1",
+  "algorithm": "REINFORCE + residual MLP(26-20-1) + entropy + Adam",
+  "opponent": "ArchiveAI 规则修复版（训练时固定）",
+  "eval": {
+    "rlGreedy": {
+      "mode": "rl",
+      "games": 300,
+      "wins": 124,
+      "losses": 127,
+      "draws": 4,
+      "cap": 45,
+      "winRate": 0.41333333333333333,
+      "nonLossRate": 0.4266666666666667,
+      "avgSteps": 38.61,
+      "moves": 10931,
+      "switches": 652
+    },
+    "randomPolicy": {
+      "mode": "random",
+      "games": 300,
+      "wins": 8,
+      "losses": 292,
+      "draws": 0,
+      "cap": 0,
+      "winRate": 0.02666666666666667,
+      "nonLossRate": 0.02666666666666667,
+      "avgSteps": 13.113333333333333,
+      "moves": 2739,
+      "switches": 1195
+    },
+    "archivePolicyVsItselfDiagnostic": {
+      "mode": "archive",
+      "games": 300,
+      "wins": 21,
+      "losses": 0,
+      "draws": 0,
+      "cap": 279,
+      "winRate": 0.07,
+      "nonLossRate": 0.07,
+      "avgSteps": 16.833333333333332,
+      "moves": 4889,
+      "switches": 161
+    }
+  },
+  "training": {
+    "episodes": 8000,
+    "totalSteps": 327564,
+    "totalDecisions": 327564,
+    "finalTrainWinrate200": 0.355,
+    "seconds": 91.751,
+    "selectedCheckpoint": {
+      "episode": 800,
+      "winRate": 0.475,
+      "score": 0.4875,
+      "wins": 57,
+      "losses": 44,
+      "draws": 3,
+      "cap": 16
+    },
+    "checkpointSelectionScore": 0.4875
+  },
+  "network": {
+    "input": 26,
+    "hidden": 20,
+    "residualLinear": true
+  },
+  "weightsFile": "assets/showdown/rl-policy.js",
+  "weightCount": 587,
+  "evalProtocol": {
+    "fixedOpponent": "ArchiveAI 压缩包规则评分",
+    "evaluationGames": 300,
+    "stepCap": 200,
+    "rlGreedyOpponent": "ArchiveAI",
+    "selectedPolicy": "配对120局checkpoint中 W+0.5D 最高者；单次评估有方差，不代表稳定胜率"
+  },
+  "offlineOptimizationAttempts": {
+    "summary": "试了三轮离线 PPO，没有把任何候选替换为站点权重；公开的 rl-policy.js 仍是原始 8000 局 REINFORCE 模型。",
+    "whyNotPromoted": "PPO1 在 5 种子 1500 局的总分只比原模型高 0.005（0.3873 对 0.3823），但负场更多；PPO2 多种子总分降到 0.3760；PPO3 在固定种子 300 局只有 35.33% 胜率，低于原模型的 41.33%。实验说明收益落在噪声范围内，不应挑选单一种子的高值当结论。",
+    "baseline": {
+      "name": "原始 REINFORCE 8000 局（随站权重）",
+      "singleSeed777": {
+        "games": 300,
+        "wins": 124,
+        "losses": 127,
+        "draws": 4,
+        "cap": 45,
+        "winRate": 0.4133,
+        "score": 0.42
+      },
+      "fiveSeedTotal": {
+        "games": 1500,
+        "wins": 559,
+        "losses": 620,
+        "draws": 29,
+        "cap": 292,
+        "winRate": 0.3727,
+        "score": 0.3823
+      }
+    },
+    "attempts": [
+      {
+        "name": "PPO1 · 从零训练",
+        "algorithm": "PPO-clip + GAE(lambda) + learned MLP critic + entropy bonus + Adam",
+        "network": {
+          "input": 26,
+          "hidden": 24,
+          "residualLinear": true,
+          "policyParameters": 699,
+          "criticParameters": 299
+        },
+        "trainedEpisodes": 12000,
+        "hyper": {
+          "hidden": 24,
+          "criticHidden": 24,
+          "batchEpisodes": 32,
+          "ppoEpochs": 2,
+          "lr": 0.0015,
+          "criticLr": 0.003,
+          "gamma": 0.99,
+          "lambda": 0.95,
+          "clip": 0.2,
+          "entropy": [
+            0.016,
+            0.001
+          ],
+          "trainStepCap": 200,
+          "capPenalty": 0.12,
+          "validationGames": 160,
+          "validationSeed": 5551,
+          "evalGames": 300,
+          "evalSeed": 777
+        },
+        "fixedSeed777": {
+          "games": 300,
+          "wins": 104,
+          "losses": 133,
+          "draws": 5,
+          "cap": 58,
+          "winRate": 0.3466666666666667,
+          "avgSteps": 46.906666666666666,
+          "seeds": 777
+        },
+        "randomPolicy300": {
+          "games": 300,
+          "wins": 7,
+          "losses": 293,
+          "draws": 0,
+          "cap": 0,
+          "winRate": 0.023333333333333334,
+          "avgSteps": 12.913333333333334,
+          "seeds": 777
+        },
+        "fiveSeedTotal": {
+          "games": 1500,
+          "wins": 568,
+          "losses": 635,
+          "draws": 26,
+          "cap": 271,
+          "winRate": 0.3787,
+          "score": 0.3873
+        },
+        "decision": "不替换：总分仅高 0.005，且 1500 局负场从 620 增至 635，优势不稳健。"
+      },
+      {
+        "name": "PPO2 · 从原权重热启动",
+        "algorithm": "PPO-clip + GAE(lambda) + learned MLP critic + entropy bonus + Adam",
+        "network": {
+          "input": 26,
+          "hidden": 20,
+          "residualLinear": true,
+          "policyParameters": 587,
+          "criticParameters": 251
+        },
+        "trainedEpisodes": 8000,
+        "hyper": {
+          "hidden": 20,
+          "criticHidden": 20,
+          "batchEpisodes": 32,
+          "ppoEpochs": 2,
+          "lr": 0.0005,
+          "criticLr": 0.003,
+          "gamma": 0.99,
+          "lambda": 0.95,
+          "clip": 0.2,
+          "entropy": [
+            0.006,
+            0.0005
+          ],
+          "trainStepCap": 200,
+          "capPenalty": 0.12,
+          "validationGames": 300,
+          "validationSeed": 5551,
+          "evalGames": 300,
+          "evalSeed": 777
+        },
+        "fixedSeed777": {
+          "games": 300,
+          "wins": 110,
+          "losses": 132,
+          "draws": 5,
+          "cap": 53,
+          "winRate": 0.36666666666666664,
+          "avgSteps": 43.61666666666667,
+          "seeds": 777
+        },
+        "randomPolicy300": {
+          "games": 300,
+          "wins": 9,
+          "losses": 291,
+          "draws": 0,
+          "cap": 0,
+          "winRate": 0.03,
+          "avgSteps": 13.086666666666666,
+          "seeds": 777
+        },
+        "fiveSeedTotal": {
+          "games": 1500,
+          "wins": 554,
+          "losses": 637,
+          "draws": 20,
+          "cap": 289,
+          "winRate": 0.3693,
+          "score": 0.376
+        },
+        "decision": "不替换：5 种子 1500 局总分 0.3760，低于原模型 0.3823。"
+      },
+      {
+        "name": "PPO3 · 更大隐藏层从零训练",
+        "algorithm": "PPO-clip + GAE(lambda) + learned MLP critic + entropy bonus + Adam",
+        "network": {
+          "input": 26,
+          "hidden": 32,
+          "residualLinear": true,
+          "policyParameters": 923,
+          "criticParameters": 395
+        },
+        "trainedEpisodes": 16000,
+        "hyper": {
+          "hidden": 32,
+          "criticHidden": 32,
+          "batchEpisodes": 32,
+          "ppoEpochs": 2,
+          "lr": 0.001,
+          "criticLr": 0.003,
+          "gamma": 0.99,
+          "lambda": 0.95,
+          "clip": 0.2,
+          "entropy": [
+            0.02,
+            0.001
+          ],
+          "trainStepCap": 200,
+          "capPenalty": 0.12,
+          "validationGames": 300,
+          "validationSeed": 5551,
+          "evalGames": 300,
+          "evalSeed": 777
+        },
+        "fixedSeed777": {
+          "games": 300,
+          "wins": 106,
+          "losses": 124,
+          "draws": 5,
+          "cap": 65,
+          "winRate": 0.35333333333333333,
+          "avgSteps": 51.25333333333333,
+          "seeds": 777
+        },
+        "randomPolicy300": {
+          "games": 300,
+          "wins": 15,
+          "losses": 285,
+          "draws": 0,
+          "cap": 0,
+          "winRate": 0.05,
+          "avgSteps": 13.356666666666667,
+          "seeds": 777
+        },
+        "decision": "不替换：固定种子 300 局 106 胜 124 负 5 平 65 到限，胜率 35.33%。"
+      }
+    ],
+    "artifacts": {
+      "trainingScript": "rl/experiments/train_ppo.mjs",
+      "evaluationScript": "rl/experiments/eval_policy.mjs",
+      "reports": [
+        "rl/experiments/report_ppo1.json",
+        "rl/experiments/report_ppo2.json",
+        "rl/experiments/report_ppo3.json",
+        "rl/experiments/eval_ppo2.json"
+      ],
+      "shippedWeightsUnchanged": "assets/showdown/rl-policy.js"
+    }
+  },
+  "onlineLearning": {
+    "name": "浏览器内自动在线 REINFORCE 微调（始终开启，每局更新）",
+    "status": "已接入 homework-03.html；页面默认选择 RL 对手，在线学习自动常开且不可手动关闭，每完成一局都会更新一次权重并保存。规则评分只作对照。",
+    "script": "assets/showdown/rl-online.js",
+    "whenItLearns": "RL 作为对手时，记录 RL 实际执行的招式或换人（包括倒下后的强制换人），一局结束即更新。切到规则评分作对照时，该局仍会用同一套页面引擎在后台自动补一局 RL 对规则 AI 的快速自练（不渲染中间过程），并在终局更新一次权重，因此每完成一局都会学习。",
+    "features": "复用 rl-agent.js 的 26 维局面特征、动作掩码和 26–20–1 残差策略网络。",
+    "reward": "从 RL 对手视角：每步奖励为队伍剩余血量占比之差的变化（己方 − 玩家）；终局 RL 获胜 +1、失败 −1、平局 +0。",
+    "update": "一局结束后计算折扣回报（gamma=0.98），用持久化 EMA baseline 和方差标准化优势并裁剪到 [-4,4]；对整局各步 REINFORCE 对数概率梯度 + 熵正则 0.008 求平均，做全局梯度范数裁剪（5），Adam 学习率 0.0012 随更新次数缓慢衰减，加 0.001 的 L2 锚点约束防止漂离原始策略。",
+    "persistence": "微调后的 587 个权重、Adam 一阶/二阶矩和统计存入浏览器 localStorage 的 ink-battle-online-rl-v1；刷新后继续。始终以自动开启状态载入并写回 enabled:true，旧的 enabled:false 存档会被忽略；学习只在一局终局结算一次，不会因重载重复更新。",
+    "reset": "「清除在线学习记录」恢复 rl-policy.js 的初始权重、清空统计与优化器状态并保留自动开启。界面上的「在线学习 · 自动开启」只是状态标识，没有手动开关；旧版 setEnabled(false) 调用也被忽略。",
+    "drawRule": "浏览器对局和训练评估统一采用 200 回合上限，到限仍未分胜负记平局；该类平局也参与在线学习。原浏览器未设置上限，可能导致同一局无限僵持，本次一并修正。",
+    "verification": {
+      "browserChecks": "36 项浏览器回归全部通过：默认自动选择 RL 与自动常开、状态按钮不可点击/旧 setEnabled(false) 无效、旧 enabled:false 存档被忽略、首局无需点击即更新 587 个权重并写入 localStorage、刷新恢复、第二局继续更新、清除恢复原始权重、切规则模式后终局自动补一局 RL 自练并更新一次且无递归/异常、音乐音量16%、1440与390宽无横向溢出、无运行时报错。",
+      "previewScreenshot": "preview-homework04-desktop.png / preview-homework04-mobile.png（默认 RL + 自动在线学习，首局更新后进入下一局）"
+    }
+  }
+}

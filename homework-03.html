@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07131b">
+  <meta name="description" content="人工智能概论第 3 次作业：在夜林壁纸里进行宝可梦 3v3 单打对战，使用 Showdown 精灵、属性图标与对战音乐，查看伤害估算、出场顺序和脚本版本记录。">
+  <title>宝可梦对战决策实验室 · 课程作业三</title>
+  <style>
+    :root{--ink:#263953;--muted:#526b86;--cyan:#087f9f;--blue:#536ec4;--line:rgba(90,119,170,.2);--panel:rgba(255,255,255,.9);--pink:#ffe6f0;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.65 Inter,"Segoe UI","Microsoft YaHei",sans-serif;background:radial-gradient(ellipse at 9% 4%,rgba(255,197,221,.58),transparent 34%),radial-gradient(ellipse at 88% 19%,rgba(177,218,255,.72),transparent 38%),linear-gradient(145deg,#fff,#f3f7ff 54%,#fff3f8)}button{font:inherit}.shell{width:min(1160px,calc(100% - 36px));margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}.brand{color:var(--cyan);font:700 12px var(--mono);letter-spacing:.14em;text-decoration:none}.nav{display:flex;gap:18px;flex-wrap:wrap}.nav a{color:var(--muted);font-size:13px;text-decoration:none}.hero{padding:48px 0 28px}.eyebrow,.label,.mono{color:var(--cyan);font:11px var(--mono);letter-spacing:.14em;text-transform:uppercase}.hero h1{font-size:clamp(36px,5vw,58px);line-height:1.1;letter-spacing:-.04em;margin:12px 0}.hero h1 span{color:var(--cyan)}.hero p{color:var(--muted);max-width:800px}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);border-radius:99px;padding:4px 10px;color:#405a76;font:10px var(--mono)}.board{border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.74);box-shadow:0 18px 52px rgba(76,104,159,.12);overflow:hidden}.board-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}.turn{font:12px var(--mono);color:#526b86}.action{border:1px solid #b5cbe0;border-radius:10px;padding:9px 13px;background:#fff;color:#087f9f;font-weight:700;cursor:pointer}.action:hover{background:#eff8fc;border-color:#6caec3}.action.primary{color:#fff;border:0;background:linear-gradient(105deg,#079ab5,#5c80dc)}.arena{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:18px}.mon{position:relative;border:1px solid var(--line);border-radius:16px;padding:18px;background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(239,246,255,.9));overflow:hidden}.mon.foe{background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(255,237,245,.88))}.mon-head{display:flex;justify-content:space-between;align-items:start;gap:12px}.mon h2{margin:2px 0 0;font-size:23px}.dex{color:var(--muted);font:10px var(--mono)}.types{display:flex;gap:6px;margin:10px 0}.type{border-radius:99px;padding:2px 8px;background:#e8f2ff;color:#48658a;font-size:11px}.visual{height:70px;display:flex;justify-content:center;align-items:center;margin:6px 0 10px;border-radius:12px;background:radial-gradient(ellipse,rgba(112,204,225,.28),transparent 64%);font-size:44px}.foe .visual{background:radial-gradient(ellipse,rgba(229,145,180,.24),transparent 64%)}.hp-row{display:flex;justify-content:space-between;align-items:center;font:12px var(--mono);color:#526b86}.bar{height:11px;border-radius:99px;background:#e6edf5;overflow:hidden;margin:6px 0 10px}.fill{height:100%;width:100%;background:linear-gradient(90deg,#77d5a2,#46b989);transition:width .35s}.fill.warn{background:linear-gradient(90deg,#f5cf72,#e9a344)}.fill.low{background:linear-gradient(90deg,#f09b9e,#db6473)}.meta{display:grid;grid-template-columns:1fr 1fr;gap:8px}.meta div{border:1px solid rgba(90,119,170,.15);background:rgba(255,255,255,.72);border-radius:9px;padding:7px 9px}.meta small{display:block;color:#70839a;font:9px var(--mono);letter-spacing:.08em}.meta b{font-size:12px}.stats{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);color:var(--muted);font-size:11px}.stats strong{color:#405a76}.stage-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(270px,.85fr);gap:14px;padding:0 18px 18px}.panel{border:1px solid var(--line);border-radius:15px;background:var(--panel);padding:16px}.panel h3{font-size:16px;margin:3px 0 12px}.moves{display:grid;grid-template-columns:1fr 1fr;gap:9px}.move{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;border:1px solid #c9d7e7;background:white;border-radius:11px;padding:10px 12px;color:#344b68;cursor:pointer}.move:hover:not(:disabled){border-color:#71b6c9;background:#f2fbfd;transform:translateY(-1px)}.move:disabled{opacity:.56;cursor:not-allowed}.move.recommended{border-color:#35a9b7;box-shadow:0 0 0 2px rgba(53,169,183,.12)}.move small{display:block;color:#70839a;font-size:10px}.mvtype{font:10px var(--mono);color:#087f9f}.hint{font-size:11px;color:var(--muted);margin:10px 0 0}.reason{padding:11px 12px;border-radius:11px;background:#eef9fb;color:#405a76;font-size:12px}.reason b{color:#087f9f}.battle-log{height:175px;overflow:auto;margin-top:10px;padding:9px 11px;border-radius:10px;background:#f5f8fd;color:#526b86;font-size:11px}.battle-log p{margin:3px 0}.log-turn{color:#087f9f;font:10px var(--mono);margin-top:8px!important}.ending{display:none;margin-top:12px;padding:14px;border-radius:12px;background:linear-gradient(100deg,#e8f8fa,#f4f3ff);font-weight:700;text-align:center}.versions{padding:34px 0 52px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:17px}.section-head h2{font-size:27px;margin:5px 0}.section-head p{color:var(--muted);max-width:450px;margin:0;font-size:13px}.version-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}.version{border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.8);padding:14px}.version .v{color:var(--cyan);font:11px var(--mono);letter-spacing:.08em}.version h3{font-size:14px;margin:7px 0}.version p{color:var(--muted);font-size:11px;margin:0}.note{border-top:1px solid var(--line);padding:17px 0 25px;color:#70839a;font-size:11px}.footer{display:flex;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding:18px 0 30px;color:var(--muted);font:10px var(--mono)}@media(max-width:850px){.stage-grid{grid-template-columns:1fr}.version-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.topbar{align-items:flex-start;flex-direction:column}.arena{grid-template-columns:1fr;padding:12px}.stage-grid{padding:0 12px 12px}.board-head{padding:12px;align-items:flex-start}.moves{grid-template-columns:1fr}.version-grid{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:6px}.footer{display:block}.footer span{display:block;margin:5px 0}}
+  </style>
+  <link rel="stylesheet" href="ink/theme.css">
+  <style id="battle3v3-style">
+/* homework-04 · 3v3 单打：Showdown 动画精灵、队伍栏与音乐开关 */
+body.page-battle .battle-tools{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+body.page-battle .music-btn{font-size:12px!important;letter-spacing:.06em!important;padding:8px 11px!important;white-space:nowrap}
+body.page-battle .music-btn[aria-pressed="true"]{border-color:var(--teal)!important;color:var(--teal)!important;background:rgba(45,93,96,.06)!important}
+body.page-battle .opp-btn{font-size:12px!important;letter-spacing:.05em!important;padding:8px 11px!important;white-space:nowrap;color:var(--accent)!important;border-color:rgba(156,64,44,.4)!important;background:rgba(255,252,244,.82)!important}
+body.page-battle .opp-btn:hover{border-color:var(--accent)!important;background:#fff7ed!important}
+body.page-battle .opp-btn[aria-pressed="true"]{color:#fff8ee!important;background:var(--accent)!important;border-color:var(--accent)!important}
+body.page-battle .learn-btn{font-size:12px!important;letter-spacing:.05em!important;padding:8px 11px!important;white-space:nowrap;color:#fff8ee!important;background:var(--teal)!important;border-color:var(--teal)!important;cursor:default!important;user-select:none}
+body.page-battle .rl-brief{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;margin-top:18px;padding:16px 18px;border:1px solid var(--line);border-left:3px solid var(--accent);background:linear-gradient(105deg,rgba(156,64,44,.065),rgba(255,252,244,.52))}
+body.page-battle .rl-brief .rl-seal{display:grid;place-items:center;min-width:58px;padding:8px 7px;border:1px solid rgba(156,64,44,.45);color:var(--accent);font:700 11px/1.45 var(--mono);letter-spacing:.08em;text-align:center;background:rgba(255,252,244,.7)}
+body.page-battle .rl-brief h3{margin:0 0 6px!important;font:700 17px/1.45 var(--serif)!important;letter-spacing:.04em;color:var(--ink)}
+body.page-battle .rl-brief p{margin:0!important;color:var(--ink-soft)!important;font-size:13px!important;line-height:1.9!important}
+body.page-battle .rl-brief b{color:var(--accent);font-weight:600}
+body.page-battle .online-box{margin-top:9px;padding-top:9px;border-top:1px dashed rgba(156,64,44,.24);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+body.page-battle .online-status{flex:1 1 300px;margin:0!important;color:var(--ink-soft)!important;font:11px/1.8 var(--mono)!important;letter-spacing:.01em!important}
+body.page-battle .learn-reset{flex:0 0 auto;cursor:pointer;border:0;border-bottom:1px solid rgba(156,64,44,.4);background:none;padding:2px 0;color:var(--accent);font:11px var(--mono);letter-spacing:.04em}
+body.page-battle .learn-reset:hover{border-bottom-color:var(--accent)}
+body.page-battle .learn-reset:disabled{opacity:.38;cursor:default}
+
+/* 精灵在场上的位置：留出动画 GIF 的完整轮廓，不让圆角容器削掉翅膀和尾巴 */
+body.page-battle .mon .visual{
+  height:176px!important;
+  margin:2px 0 8px!important;
+  border-radius:0!important;
+  overflow:visible!important;
+  background:radial-gradient(ellipse at 50% 72%,rgba(45,93,96,.17) 0,rgba(45,93,96,.05) 42%,transparent 70%)!important;
+}
+body.page-battle .mon.foe .visual{
+  background:radial-gradient(ellipse at 50% 72%,rgba(156,64,44,.16) 0,rgba(156,64,44,.05) 42%,transparent 70%)!important;
+}
+body.page-battle .mon .visual .mon-sprite{
+  display:block;
+  height:156px;
+  width:auto;
+  max-width:100%;
+  object-fit:contain;
+  image-rendering:pixelated;
+  filter:drop-shadow(0 8px 5px rgba(35,49,46,.18));
+  pointer-events:none;
+  user-select:none;
+}
+body.page-battle .mon .visual .mon-sprite.is-back{height:160px}
+
+/* 三只宝可梦的小队伍：出战中、待命、倒下 */
+body.page-battle .team-panel{margin-top:12px;padding-top:11px;border-top:1px dashed var(--line)!important}
+body.page-battle .team-label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px;color:var(--ink-faint);font:10px/1.6 var(--mono);letter-spacing:.06em}
+body.page-battle .party-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+body.page-battle .party-slot{
+  position:relative;display:flex;align-items:center;gap:6px;min-width:0;width:100%;
+  padding:6px 7px;border:1px solid var(--line);border-radius:3px;
+  background:rgba(255,252,244,.55);color:var(--ink-soft);
+  font-family:var(--sans);text-align:left;line-height:1.35;cursor:default;
+  transition:border-color .2s ease,background .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+body.page-battle .party-slot.reserve{cursor:pointer;border-color:var(--line-strong);background:rgba(255,252,244,.88)}
+body.page-battle .party-slot.reserve:hover{border-color:var(--accent);background:#fffaf0;transform:translateY(-1px);box-shadow:0 4px 10px -8px rgba(35,49,46,.55)}
+body.page-battle .party-slot.active{border-color:rgba(45,93,96,.5);background:rgba(45,93,96,.07);box-shadow:inset 3px 0 0 var(--teal)}
+body.page-battle .mon.foe .party-slot.active{border-color:rgba(156,64,44,.4);background:rgba(156,64,44,.06);box-shadow:inset 3px 0 0 var(--accent)}
+body.page-battle .party-slot.fainted{opacity:.48;filter:grayscale(1);background:rgba(35,49,46,.04)}
+body.page-battle button.party-slot:disabled{opacity:1;cursor:default}
+body.page-battle button.party-slot.fainted:disabled{opacity:.48}
+body.page-battle .party-sprite{flex:0 0 auto;width:30px;height:30px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 2px 1px rgba(35,49,46,.14));pointer-events:none}
+body.page-battle .party-info{display:flex;flex-direction:column;min-width:0;flex:1;gap:1px}
+body.page-battle .party-top{display:flex;justify-content:space-between;align-items:baseline;gap:4px;min-width:0}
+body.page-battle .party-name{font:600 12px/1.4 var(--serif);letter-spacing:.04em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.page-battle .party-state{font:9px/1.5 var(--mono);letter-spacing:.02em;color:var(--ink-faint);white-space:nowrap}
+body.page-battle .party-slot.active .party-state{color:var(--teal);font-weight:700}
+body.page-battle .mon.foe .party-slot.active .party-state{color:var(--accent)}
+body.page-battle .party-slot.suggested{border-color:var(--accent)!important;background:rgba(156,64,44,.085)!important;box-shadow:inset 3px 0 0 var(--accent)}
+body.page-battle .party-slot.suggested:hover{border-color:var(--accent)!important;background:#fff7ed!important;transform:translateY(-1px);box-shadow:inset 3px 0 0 var(--accent),0 4px 10px -8px rgba(35,49,46,.55)}
+body.page-battle .party-slot.suggested .party-state{color:var(--accent)!important;font-weight:700}
+body.page-battle .party-bar{display:block;height:4px;background:rgba(35,49,46,.12);border-radius:1px;overflow:hidden;margin:2px 0 1px}
+body.page-battle .party-bar i{display:block;height:100%;background:linear-gradient(90deg,#2d5d60,#4d7a6f);border-radius:1px;transition:width .35s ease}
+body.page-battle .mon.foe .party-bar i{background:linear-gradient(90deg,#8d3b2b,#b85c40)}
+body.page-battle .party-hp{font:9.5px/1.5 var(--mono);color:var(--ink-faint);white-space:nowrap}
+body.page-battle.battle-ended .party-slot.reserve{cursor:default;opacity:.7}
+body.page-battle.battle-ended .party-slot.reserve:hover{border-color:var(--line-strong);background:rgba(255,252,244,.88);transform:none;box-shadow:none}
+
+/* 等待换人或已经收场时，招式按钮不可点 */
+body.page-battle .move:disabled{opacity:.46;cursor:not-allowed;filter:grayscale(.25)}
+body.page-battle .move:disabled:hover{transform:none!important;background:rgba(255,252,244,.72)!important;border-color:var(--line-strong)!important}
+body.page-battle .move.recommended:disabled{box-shadow:none!important;border-color:var(--line-strong)!important;background:rgba(255,252,244,.72)!important}
+
+@media(max-width:820px){
+  body.page-battle .mon .visual{height:156px!important}
+  body.page-battle .mon .visual .mon-sprite{height:138px}
+  body.page-battle .mon .visual .mon-sprite.is-back{height:142px}
+}
+@media(max-width:600px){
+  body.page-battle .battle-tools{justify-content:flex-start}
+  body.page-battle .music-btn{font-size:11px!important;padding:7px 9px!important}
+body.page-battle .opp-btn{font-size:11px!important;padding:7px 9px!important}
+body.page-battle .learn-btn{font-size:11px!important;padding:7px 9px!important}
+body.page-battle .online-box{gap:5px 10px}
+  body.page-battle .rl-brief{grid-template-columns:1fr;gap:9px;padding:13px 14px}
+  body.page-battle .rl-brief .rl-seal{display:inline-block;min-width:0;justify-self:start;padding:3px 8px}
+  body.page-battle .mon .visual{height:132px!important;margin:0 0 6px!important}
+  body.page-battle .mon .visual .mon-sprite{height:116px}
+  body.page-battle .mon .visual .mon-sprite.is-back{height:122px}
+  body.page-battle .party-grid{gap:4px}
+  body.page-battle .party-slot{gap:3px;padding:5px 4px}
+  body.page-battle .party-sprite{width:22px;height:22px}
+  body.page-battle .party-name{font-size:11px;letter-spacing:0}
+  body.page-battle .party-state{display:none}
+  body.page-battle .party-hp{font-size:8px}
+  body.page-battle .team-label{font-size:9px;letter-spacing:.02em}
+  body.page-battle .party-slot.suggested{border-color:var(--accent)!important;background:rgba(156,64,44,.1)!important;box-shadow:inset 2px 0 0 var(--accent)}
+  body.page-battle .party-slot.suggested::after{content:"荐";position:absolute;z-index:1;top:-6px;right:-3px;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--accent);color:#fff8ee;font:700 10px/1 var(--serif);box-shadow:0 1px 3px rgba(35,49,46,.24);pointer-events:none}
+}
+  </style>
+  <link rel="stylesheet" href="ink/wallpaper.css">
+  <link rel="stylesheet" href="ink/types.css">
+</head>
+<body class="page-battle">
+  <div class="wallpaper" aria-hidden="true">
+    <video id="wallpaper-video" autoplay muted loop playsinline preload="auto" poster="assets/wallpaper/wallpaper-poster.jpg" tabindex="-1">
+      <source src="assets/wallpaper/wallpaper.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="shell">
+    <header class="topbar"><a class="brand" href="index.html">课程手记</a><nav class="nav" aria-label="页面导航"><a href="index.html">课程首页</a><a href="homework-01.html">作业一</a><a href="mlp-xor.html">作业二</a><a href="homework-03.html" aria-current="page">作业三</a><a href="#highlights">版本记录</a><a href="#reflection">探究手记</a></nav></header>
+    <main>
+      <section class="hero"><div class="eyebrow">人工智能概论 · 课程作业 03</div><h1>宝可梦<span>对战决策实验室</span></h1><p>一场 3v3 单打的宝可梦对战。六只宝可梦随机分成两队，双方各派三只上场，每只都有独立的属性、特性、道具、努力值和四个招式。出招、换人与倒下后的强制上场，都按压缩包修正后的伤害口径和奖励评分决定；每次选择后，页面会写出评分依据与本回合记录。强化学习对手自动在线学习，每局结束都会更新权重。</p><div class="chips"><span class="chip">3v3 单打</span><span class="chip">RL 自动学习</span><span class="chip">压缩包评分</span><span class="chip">换人决策</span><span class="chip">伤害估算</span></div></section>
+      
+      <section class="board" aria-label="随机三对三单打对战">
+<div class="board-head"><div><div class="label" id="battle-mode-label">随机对战 · RL 对手 · 自动学习</div><div class="turn" id="turn-label">回合 1 · 3v3 单打</div></div><div class="battle-tools"><button class="action opp-btn" id="opponent-toggle" type="button" aria-pressed="true" title="当前：可在线学习的 RL 对手。点击切到压缩包规则评分，终局同样会自动更新 RL 权重。">对手 AI · RL 模型</button><span class="action learn-btn" id="learn-toggle" role="status" aria-pressed="true" title="自动开启，无需手动操作：每局结束都会更新一次 RL 权重并保存在本机。">在线学习 · 自动开启</span><button class="action music-btn" id="music-toggle" type="button" aria-pressed="false" title="宝可梦 Showdown · 对战音乐（音量 16%）">♪ 对战音乐 · 点击开启</button><button class="action primary" id="new-game" type="button">重新随机开局 ↻</button></div></div>
+        <div class="arena">
+          <article class="mon" id="player-card"></article>
+          <article class="mon foe" id="foe-card"></article>
+        </div>
+        <div class="stage-grid">
+          <section class="panel"><div class="label">本回合行动</div><h3 id="action-title">建议出招</h3><div class="moves" id="moves"></div><p class="hint" id="action-hint">金色边框标出的是评分最高的招式。右侧写着伤害估算、先后手与风险成本；也可以点上方「待命」的队友主动换人，换人会消耗本回合。</p><div class="ending" id="ending"></div></section>
+          <aside class="panel"><div class="label">决策记录</div><h3>这一回合怎么看</h3><div class="reason" id="reason"></div><div class="battle-log" id="battle-log" aria-live="polite"></div></aside>
+        </div>
+      </section>
+      
+      <section class="versions" id="highlights"><div class="section-head"><div><div class="label">对战脚本 · 版本记录</div><h2>脚本版本记录</h2></div><p>脚本从 V0.1 更新到 V1.0，下面按阶段列出每次改动的内容。</p></div>
+        <div class="version-grid">
+          <article class="version"><div class="v">V0.1 — V0.3</div><h3>基础回合与属性克制</h3><p>接入随机对战，读取回合请求和战斗消息；先按属性克制出招，再加入基础伤害估算。</p></article>
+          <article class="version"><div class="v">V0.4</div><h3>先制、太晶化与换人</h3><p>加入先制招式的先后手判断、太晶化后的抵抗变化、开局首发与换人的风险估计。</p></article>
+          <article class="version"><div class="v">V0.5 — V0.7</div><h3>僵局、速度与变化招式</h3><p>补充僵局优势的增减、从伤害反推速度、变化招式的取舍、被迫换人以及部分特性的修正。</p></article>
+          <article class="version"><div class="v">V0.8 — V1.0</div><h3>场地、戏法空间与资料整理</h3><p>加入场地倍率、戏法空间和太晶本系修正，整理数据目录、配置文件和调试记录。</p></article>
+        </div>
+          <aside class="rl-brief" aria-label="强化学习对手说明">
+            <div class="rl-seal">RL<br>默认对手</div>
+            <div><h3>浏览器里的强化学习小模型</h3><p>模型用 <b>REINFORCE</b> 在本地与规则 AI 练了 <b>8000 局</b>：输入 26 项局面特征，经 20 个隐藏单元给每个合法动作打分，取分数最高的一招或换人。固定种子复核 300 局：<b>胜 124 · 负 127 · 平 4</b>，另有 45 局到 200 步上限仍未分胜负；它与规则 AI 互有胜负，不是完整自博弈训练出来的强模型。<br>打开页面默认由 <b>RL 模型</b>出战，<b>在线学习自动开启且无需手动切换</b>：每局结束立刻用这局的胜负与血量变化做一次小步策略梯度更新，在本机微调它的 587 个权重并自动保存。点「对手 AI」可切回压缩包规则评分作对照；规则模式每局结束也会自动补一局 RL 自练并更新权重，所以每一局都不会白打。「清除在线学习记录」可随时退回随站附带的权重。</p><div class="online-box"><p class="online-status" id="online-status">在线学习自动开启：本局结束后会更新一次权重并保存在本机。</p><button type="button" class="learn-reset" id="learn-reset">清除在线学习记录</button></div></div>
+          </aside>
+          <p class="note">网页里的对战是离线教学演示：出招、换人与强制上场的伤害估算和奖励评分，按压缩包修正后的 ps-play.js 移植到本地六只宝可梦的 3v3 规则，不连接 Pokémon Showdown 服务器；天气、太晶、场地等在本地未模拟的机制按中性处理。精灵动画与对战音乐素材取自 Pokémon Showdown；版本内容根据随附 CHANGELOG.md 整理。RL 初始权重来自随站附带的 <code>rl/train-rl.mjs</code> 与 <code>rl/training-report.json</code>，玩家侧的出招建议仍使用可解释的规则评分。双方仍有可战成员时，打到 200 回合按平局计。RL 在线学习自动运行、每局结束都会更新权重，只保存在你的浏览器内，不会上传对局或权重；「清除在线学习记录」可随时退回随站附带的权重。</p>
+      </section>
+      <section class="essay" id="reflection" aria-labelledby="reflection-title">
+        <div class="essay-head">
+          <div class="label">AFTER THE GAMES / 探究手记</div>
+          <h2 id="reflection-title">打完之后，<span>回头看这几局</span></h2>
+          <p class="lead">程序能跑起来，只是开始。真正有意思的是复盘：一个每一步都在认真算分的选手，为什么有时会作出让人看不懂的决定？</p>
+        </div>
+        <div class="essay-body">
+          <h3><small>01 / 预测</small>它算出的数，不一定是世界的数</h3>
+          <p>最早的规则 Bot 想法很直接：用招式威力乘上属性克制，挑数字最大的打。后来不断补进能力值、特性、道具和先后手，它确实越来越像会玩。可把估算和实际伤害并排放在一起时，漏洞就藏不住了。</p>
+          <p>一次，脚本给「扑击」算了 39 点伤害，实战却打掉接近 200 点。算式本身并不复杂，问题出在套错了变量：它只把对手的攻击力当成了招式威力，漏掉了扑击其实用防御力结算。另一次，它认为「急速折返」能打 348 点，结果只蹭掉约 14 点：脚本默认对手会站着不动，没料到人家换上了一只抵抗虫系的宝可梦，四倍克制一下变成了半倍抵抗。</p>
+          <figure class="essay-figure">
+            <div class="shot"><img src="assets/essay/fig-estimate.png" alt="两次伤害估算偏差：扑击估算39实际约200，急速折返估算348实际约14" decoding="async"></div>
+            <figcaption><b>图 01</b><span>实际对局中的两次估算偏差。横条按估算值与实际值的比例绘制，数字来自调试日志。</span></figcaption>
+          </figure>
+          <p>这两次失准和公式写得粗不粗关系不大，问题在它对局面的理解本来就少了一截。所以后来每次看到预测和实战差得离谱，都要倒回去找被省略的假设。模型不会自己觉得奇怪，它给出的数字越精确，越容易让人放松警惕。</p>
+
+          <h3><small>02 / 目标</small>分数往哪指，它就往哪走</h3>
+          <p>预测描述它眼里的局面，奖励则决定它认为什么算好。有一次，残血的仆刀将军留在场上「剑舞」只被记了 −0.150 分，而换下场的评分是 −0.254。负分看起来都像亏，脚本便挑了那个没那么负的，结果下一回合主力被击倒。原来剑舞的评分只算了攻击加二之后有多美，没算它可能根本没机会再出手。</p>
+          <figure class="essay-figure">
+            <div class="shot"><img src="assets/essay/fig-score.png" alt="旧评分中剑舞负0.150高于换人负0.254，因未计入阵亡代价导致错误选择" decoding="async"></div>
+            <figcaption><b>图 02</b><span>同一个局面下的两个评分。插图画的是旧逻辑；把阵亡代价补进变化招、给不见得能打出的先制外招式打折之后，换人的价值才显现出来。</span></figcaption>
+          </figure>
+          <p>换人这一侧则暴露出另一种偏向。300 局统计里，它一共换人 652 次，听着不少，其中 468 次却是宝可梦倒下后被迫顶上的，真正主动的轮换只有 184 次。原因也不神秘——主动换人要冒着白挨一轮打的风险，血量差的奖励马上变难看，模型便宁可在场上硬撑也不轻易换人，哪怕有些局因此拖到 200 回合都分不出胜负。</p>
+          <div class="essay-pull">奖励里写了什么，它就会把什么当成“好”；没写进去的东西，再重要也可能被忽略。<small>—— 调分、改奖励时最直接的体会</small></div>
+          <p>发现之后，我们试过把离线训练换成 PPO、加熵鼓励探索，也调过网络和输入；可三轮候选在固定种子下的胜率是 34.7%、36.7% 和 35.3%，都没超过原来那个朴素模型的 41.3%。换成更“高级”的算法并不自动变好，选一个好看的种子也不代表真的进步。最后站点保留了原权重，只让它在每次真实对局结束后小步更新一点，作为这台演示里能持续下去的反馈。</p>
+
+          <h3><small>03 / 学习</small>它在学概率，不是在懂宝可梦</h3>
+          <p>强化学习对手没有背过“什么时候该换人”的口诀。它只有一张很小的网络：看 26 项局面特征，给每个合法动作打分，按概率挑一个。练完 8000 局，它赢过规则 AI，也被同一套规则打败；固定种子下 300 局胜负几乎各半。训练时的胜率曲线同样忽上忽下，升到 42.5% 又掉回 33% 左右。能学，跟学得稳，中间还有很长的路。</p>
+          <figure class="essay-figure">
+            <div class="shot"><img src="assets/essay/fig-learning.png" alt="左图训练胜率曲线起伏；右图RL的652次换人中主动184次、被迫468次" decoding="async"></div>
+            <figcaption><b>图 03</b><span>左边是训练记录里每 200 局的胜率，并非一路上升；右边是对当前模型重测 300 局的换人统计。大多数“会换人”，只是倒下后的规定动作。</span></figcaption>
+          </figure>
+          <p>这让我更愿意把它看成一种统计上的适应：某个动作在过去的反馈里常常跟着好结果，它下一次做这个动作的概率就高一点。它并不理解残血、克制或风险，这些含义是人和规则赋予局面的。所以它能在熟悉的六只宝可梦之间越打越顺，换一套队伍、改一条机制，旧经验就可能失灵。规则 Bot 的局限是写的人没想到，RL 的局限还多一层：它会把奖励里的捷径学得特别好。</p>
+
+          <h3><small>04 / 回看</small>关于人工智能的一点体会</h3>
+          <p>上课时觉得人工智能的关键是算法聪不聪明；做完这个作业，感受更深的是三件事：怎么表示世界，怎么定义目标，以及怎么用反馈修正它。规则系统把人的经验写成条件，清晰但脆；学习系统能从数据里长出习惯，却分不清什么样的习惯才是人真正想要的。前者的坑藏在假设里，后者的坑常常埋在我们自己写下的奖励里。</p>
+          <p>也正因如此，评估一个 AI 不能只看它最漂亮的一次演示。得多换几个随机种子，看它输在哪、为什么停住、换了环境还灵不灵。人的作用没有变小：提出问题、设计反馈、发现它在自信地犯错，这些仍然要由人来做。对我来说，这门课留下的最实在的收获，是从“写一个会答对的程序”走向“理解一个会从经验里改变行为的系统”，并开始对它的结论多问一句：这个数是怎么算出来的？</p>
+          <div class="essay-end">
+            <div class="stamp">悟</div>
+            <p><b>模型的能力边界，一部分在数据和算法里，另一部分在我们怎样定义目标、怎样验证结果里。</b> 它会认真执行你给的分数，也会认真暴露你没想清楚的地方。与其只问“模型有多聪明”，或许也该问：它在朝着什么变好？</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer"><span>人工智能概论 · 课程作业 03</span><span>宝可梦对战决策实验室</span></footer>
+  </div>
+  <audio id="battle-music" src="assets/showdown/audio/bw-subway-trainer.mp3" loop preload="auto"></audio>
+  <script src="assets/showdown/archive-moves.js"></script>
+  <script src="assets/showdown/archive-ai.js"></script>
+  <script src="assets/showdown/rl-agent.js"></script>
+  <script src="assets/showdown/rl-policy.js"></script>
+  <script src="assets/showdown/rl-online.js"></script>
+  <script>
+    const roster=[
+      {id:'garchomp',name:'烈咬陆鲨',en:'Garchomp',dex:'#445',types:['龙','地面'],base:{hp:108,atk:130,def:95,spa:80,spd:85,spe:102},nature:'固执',natureKey:'adamant',ability:'粗糙皮肤',item:'生命宝珠',ev:{hp:0,atk:252,def:0,spa:0,spd:176,spe:80},moves:[{name:'地震',en:'Earthquake',type:'地面',power:100,cat:'物理',contact:false},{name:'鳞射',en:'Scale Shot',type:'龙',power:25,cat:'物理',contact:true},{name:'剑舞',en:'Swords Dance',type:'一般',power:0,cat:'变化',effect:'boost'},{name:'逆鳞',en:'Outrage',type:'龙',power:120,cat:'物理',contact:true}]},
+      {id:'corviknight',name:'钢铠鸦',en:'Corviknight',dex:'#823',types:['飞行','钢'],base:{hp:98,atk:87,def:105,spa:53,spd:85,spe:67},nature:'淘气',natureKey:'impish',ability:'压迫感',item:'吃剩的东西',ev:{hp:252,atk:0,def:252,spa:0,spd:4,spe:0},moves:[{name:'勇鸟猛攻',en:'Brave Bird',type:'飞行',power:120,cat:'物理',contact:true},{name:'扑击',en:'Body Press',type:'格斗',power:80,cat:'物理',contact:true,usesDef:true},{name:'羽栖',en:'Roost',type:'飞行',power:0,cat:'变化',effect:'heal'},{name:'铁头',en:'Iron Head',type:'钢',power:80,cat:'物理',contact:true}]},
+      {id:'gastrodon',name:'海兔兽',en:'Gastrodon',dex:'#423',types:['水','地面'],base:{hp:111,atk:83,def:68,spa:92,spd:82,spe:39},nature:'大胆',natureKey:'bold',ability:'引水',item:'吃剩的东西',ev:{hp:252,atk:0,def:252,spa:0,spd:4,spe:0},moves:[{name:'冲浪',en:'Surf',type:'水',power:90,cat:'特殊',contact:false},{name:'大地之力',en:'Earth Power',type:'地面',power:90,cat:'特殊',contact:false},{name:'冰冻光束',en:'Ice Beam',type:'冰',power:90,cat:'特殊',contact:false},{name:'自我再生',en:'Recover',type:'一般',power:0,cat:'变化',effect:'heal'}]},
+      {id:'greattusk',name:'雄伟牙',en:'Great Tusk',dex:'#984',types:['地面','格斗'],base:{hp:115,atk:131,def:131,spa:53,spd:53,spe:87},nature:'爽朗',natureKey:'jolly',ability:'古代活性',item:'驱劲能量',ev:{hp:0,atk:252,def:4,spa:0,spd:0,spe:252},moves:[{name:'突飞猛扑',en:'Headlong Rush',type:'地面',power:120,cat:'物理',contact:true},{name:'近身战',en:'Close Combat',type:'格斗',power:120,cat:'物理',contact:true},{name:'冰旋',en:'Ice Spinner',type:'冰',power:80,cat:'物理',contact:true},{name:'高速旋转',en:'Rapid Spin',type:'一般',power:50,cat:'物理',contact:true}]},
+      {id:'kingambit',name:'仆刀将军',en:'Kingambit',dex:'#983',types:['恶','钢'],base:{hp:100,atk:135,def:120,spa:60,spd:85,spe:50},nature:'固执',natureKey:'adamant',ability:'大将',item:'黑色眼镜',ev:{hp:252,atk:252,def:0,spa:0,spd:4,spe:0},moves:[{name:'仆刀',en:'Kowtow Cleave',type:'恶',power:85,cat:'物理',contact:true},{name:'突袭',en:'Sucker Punch',type:'恶',power:70,cat:'物理',contact:true,priority:1},{name:'铁头',en:'Iron Head',type:'钢',power:80,cat:'物理',contact:true},{name:'剑舞',en:'Swords Dance',type:'一般',power:0,cat:'变化',effect:'boost'}]},
+      {id:'charizard',name:'喷火龙',en:'Charizard',dex:'#006',types:['火','飞行'],base:{hp:78,atk:84,def:78,spa:109,spd:85,spe:100},nature:'胆小',natureKey:'timid',ability:'猛火',item:'木炭',ev:{hp:0,atk:0,def:4,spa:252,spd:0,spe:252},moves:[{name:'喷射火焰',en:'Flamethrower',type:'火',power:90,cat:'特殊',contact:false},{name:'空气斩',en:'Air Slash',type:'飞行',power:75,cat:'特殊',contact:false},{name:'龙之波动',en:'Dragon Pulse',type:'龙',power:85,cat:'特殊',contact:false},{name:'真气弹',en:'Focus Blast',type:'格斗',power:120,cat:'特殊',contact:false}]}
+    ];
+    const chart={地面:{火:2,钢:2,毒:2,飞行:0,水:.5,草:.5,虫:.5,电:2},龙:{龙:2,钢:.5,妖精:0},飞行:{格斗:2,虫:2,草:2,钢:.5,岩:.5,电:.5},钢:{冰:2,岩:2,妖精:2,火:.5,水:.5,电:.5,钢:.5},水:{火:2,地面:2,岩:2,水:.5,草:.5,龙:.5},冰:{龙:2,地面:2,飞行:2,草:2,火:.5,水:.5,冰:.5,钢:.5},格斗:{一般:2,钢:2,冰:2,岩:2,恶:2,飞行:.5,毒:.5,虫:.5,妖精:.5},一般:{岩:.5,钢:.5,幽灵:0},火:{草:2,冰:2,虫:2,钢:2,火:.5,水:.5,岩:.5,龙:.5},恶:{幽灵:2,超能力:2,格斗:.5,恶:.5,妖精:.5},毒:{草:2,妖精:2,毒:.5,地面:.5,岩:.5,幽灵:.5,钢:0},岩:{火:2,冰:2,飞行:2,虫:2,格斗:.5,地面:.5,钢:.5},超能力:{格斗:2,毒:2,钢:.5,超能力:.5,恶:0},草:{水:2,地面:2,岩:2,火:.5,草:.5,毒:.5,飞行:.5,虫:.5,龙:.5,钢:.5},电:{水:2,飞行:2,电:.5,草:.5,龙:.5,地面:0},妖精:{格斗:2,龙:2,恶:2,火:.5,毒:.5,钢:.5}};
+    const chinese={hp:'HP',atk:'攻击',def:'防御',spa:'特攻',spd:'特防',spe:'速度'};
+    const sideCN=side=>side==='player'?'我方':'对手',other=side=>side==='player'?'foe':'player';
+    const randInt=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+    const MUSIC_VOLUME=.16,MAX_LOGS=120;
+    let state,opponentMode='rl',shadowTraining=false;
+    const rlReady=!!(window.RL_AGENT&&window.RL_POLICY);
+    const onlineReady=!!(rlReady&&window.RL_ONLINE);
+    if(!rlReady)opponentMode='archive';
+
+    function stats(p){let out={};for(const k of Object.keys(chinese)){let core=Math.floor((2*p.base[k]+31+Math.floor(p.ev[k]/4))*50/100);if(k==='hp')out[k]=core+60;else{let n=1;if(p.natureKey==='adamant'&&k==='atk'||p.natureKey==='jolly'&&k==='spe'||p.natureKey==='impish'&&k==='def'||p.natureKey==='bold'&&k==='def'||p.natureKey==='timid'&&k==='spe')n=1.1;if(p.natureKey==='adamant'&&k==='spa'||p.natureKey==='jolly'&&k==='spa'||p.natureKey==='impish'&&k==='spa'||p.natureKey==='bold'&&k==='atk'||p.natureKey==='timid'&&k==='atk')n=.9;out[k]=Math.floor((core+5)*n)}}return out}
+    function makeMon(p){const m=structuredClone(p);m.iv={hp:31,atk:31,def:31,spa:31,spd:31,spe:31};m.stats=stats(m);m.maxhp=m.stats.hp;m.hp=m.maxhp;m.boost=0;m.fainted=false;return m}
+    const active=side=>state[side].team[state[side].active];
+    const aliveCount=side=>state[side].team.filter(p=>p.hp>0).length;
+    function typeMul(type,def){return def.types.reduce((m,t)=>m*(chart[type]?.[t]??1),1)}
+    function attackStat(p,m){return m.usesDef?p.stats.def:m.cat==='特殊'?p.stats.spa:p.stats.atk}
+    function defenseStat(p,m){return m.cat==='特殊'?p.stats.spd:p.stats.def}
+    /* 评分层改为压缩包修正后的口径：招式、道具、特性、先制、接触反伤。 */
+    const AI=window.ArchiveAI;
+    function aiOptsFor(p){
+      const team=state.player.team.indexOf(p)>=0?state.player.team:state.foe.team;
+      return {attackerFainted:team.filter(x=>x.hp<=0).length};
+    }
+    function estimated(p,o,m){return (p&&o&&m&&m.power)?AI.damage(p,o,m,aiOptsFor(p)):0}
+    function labelMultiplier(m){return m===0?'无效':m>=4?'4 倍弱点':m===2?'效果拔群':m<1?'效果不佳':'通常伤害'}
+    function applyDamage(side,m){
+      const p=active(side),o=active(other(side)),expected=estimated(p,o,m);
+      if(expected<=0)return {amount:0,recoil:0};
+      let amount=randInt(Math.max(1,Math.floor(expected*.92)),Math.max(2,Math.ceil(expected*1.08)));
+      amount=Math.min(o.hp,amount);o.hp=Math.max(0,o.hp-amount);
+      let recoil=0;
+      if(m.contact&&o.ability==='粗糙皮肤'&&p.hp>0){recoil=Math.max(1,Math.floor(p.maxhp/8));p.hp=Math.max(0,p.hp-recoil)}
+      return {amount,recoil};
+    }
+    function strongestAttack(p,o){return p.moves.filter(m=>m.power>0).reduce((best,m)=>Math.max(best,estimated(p,o,m)),0)}
+    function choiceReason(p,o,m){
+      if(m.effect==='heal')return '回复招式';
+      if(m.effect==='boost')return '强化招式';
+      const mul=AI.typeMul(window.ArchiveAI.moves[toId(m.en)]?.type||'',o.types);
+      return `预计伤害约 ${estimated(p,o,m)}，${labelMultiplier(mul)}`;
+    }
+    function aiPlan(side){
+      if(side==='foe'&&opponentMode==='rl'&&rlReady)return window.RL_AGENT.decide(state,'foe',window.RL_POLICY,false);
+      return AI.decide(state,side);
+    }
+    function aiForced(side){
+      if(side==='foe'&&opponentMode==='rl'&&rlReady)return window.RL_AGENT.decide(state,'foe',window.RL_POLICY,true);
+      return AI.forcedSwitch(state,side);
+    }
+    function planTag(plan){
+      if(plan&&plan.model==='rl')return `RL 打分 ${plan.score.toFixed(2)}，该动作偏好 ${Math.round((plan.rlProb||0)*100)}%`;
+      return `评分 ${plan.score.toFixed(2)}`;
+    }
+    function usedMoveId(side){return state.lastMove&&state.lastMove[side]}
+    /* 供评分与界面解释共用：moves 的外键是英文招式名，ARCHIVE_MOVES 键是 Showdown ID。 */
+    function toId(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'')}
+    function log(text){state.logs.push({turn:state.turn,text});if(state.logs.length>MAX_LOGS)state.logs.splice(0,state.logs.length-MAX_LOGS)}
+    function markFaint(side){const p=active(side);if(p.hp<=0&&!p.fainted){p.hp=0;p.fainted=true;p.boost=0;log(`${sideCN(side)}的${p.name}倒下了。`)}}
+
+    function cardHTML(p,side){
+      const total=Object.values(p.ev).reduce((a,b)=>a+b,0),isPlayer=side==='player',dir=isPlayer?'ani-back':'ani',prefix=isPlayer?'p':'o';
+      return `<div class="mon-head"><div><div class="dex">${sideCN(side)} · ${p.dex} · 出战</div><h2>${p.name}</h2><div class="dex en">${p.en}</div></div></div><div class="types">${p.types.map(t=>`<span class="type" data-type="${t}"><i class="type-icon" aria-hidden="true"></i>${t}</span>`).join('')}</div><div class="visual"><img class="mon-sprite ${isPlayer?'is-back':'is-front'}" src="assets/showdown/${dir}/${p.id}.gif" alt="" aria-hidden="true" draggable="false" decoding="async"></div><div class="hp-row"><span>HP</span><span id="${prefix}hp">${p.hp} / ${p.maxhp}</span></div><div class="bar"><div class="fill" id="${prefix}bar"></div></div><div class="meta"><div><small>特性</small><b>${p.ability}</b></div><div><small>道具</small><b>${p.item}</b></div><div><small>性格</small><b>${p.nature}</b></div><div><small>等级</small><b>50</b></div></div><div class="stats"><strong>IV</strong> HP/Atk/Def/SpA/SpD/Spe：31 / 31 / 31 / 31 / 31 / 31<br><strong>EV</strong> ${Object.entries(p.ev).filter(([,v])=>v).map(([k,v])=>`${chinese[k]} ${v}`).join(' · ')} <span>（${total}/510）</span><br><strong>能力值</strong> ${Object.entries(p.stats).map(([k,v])=>`${chinese[k]} ${v}`).join(' · ')}</div>`;
+    }
+
+    function partyHTML(side,suggested=-1){
+      const isPlayer=side==='player',act=state[side].active;
+      const items=state[side].team.map((p,i)=>{
+        const pct=Math.max(0,Math.round(p.hp/p.maxhp*100)),status=p.hp<=0?'倒下':i===act?'出战':'待命',isSuggested=isPlayer&&i===suggested&&p.hp>0;
+        const cls='party-slot '+(i===act?'active ':'')+(p.hp<=0?'fainted':'reserve')+(isSuggested?' suggested':'');
+        const inner=`<img class="party-sprite" src="assets/showdown/ani/${p.id}.gif" alt="" aria-hidden="true" draggable="false" decoding="async"><span class="party-info"><span class="party-top"><span class="party-name">${p.name}</span><span class="party-state">${isSuggested?'推荐':status}</span></span><span class="party-bar" aria-hidden="true"><i style="width:${pct}%"></i></span><span class="party-hp">${p.hp} / ${p.maxhp}</span></span>`;
+        if(isPlayer){
+          const disabled=i===act||p.hp<=0||state.ended;
+          const label=`${p.name}，${isSuggested?'推荐换上，':''}${status==='倒下'?'已倒下':status==='出战'?'正在出战':'待命'}，HP ${p.hp} / ${p.maxhp}${!disabled?'，点击换上':''}`;
+          return `<button type="button" class="${cls}" data-switch="${i}" ${disabled?'disabled':''} aria-current="${i===act?'true':'false'}" aria-label="${label}">${inner}</button>`;
+        }
+        return `<div class="${cls}" aria-current="${i===act?'true':'false'}">${inner}</div>`;
+      }).join('');
+      return `<div class="team-panel"><div class="team-label"><span>${isPlayer?'我方队伍':'对手队伍'}</span><span>${aliveCount(side)} / 3 可战</span></div><div class="party-grid" id="${side}-party">${items}</div></div>`;
+    }
+
+    function renderLog(){
+      const groups=[];
+      for(const entry of state.logs){const last=groups[groups.length-1];if(last&&last.turn===entry.turn)last.items.push(entry.text);else groups.push({turn:entry.turn,items:[entry.text]})}
+      const view=groups.slice(-5).reverse(),el=document.querySelector('#battle-log');
+      el.innerHTML=view.length?view.map(g=>`<div class="log-group"><p class="log-turn">第 ${g.turn} 回合</p>${g.items.map(t=>`<p class="log-line">${t}</p>`).join('')}</div>`).join(''):'<p>点一个招式，开始这一回合。</p>';
+      el.scrollTop=0;
+    }
+
+    function reason(){
+      const el=document.querySelector('#reason');
+      if(state.ended){el.innerHTML='<b>本局已经收场。</b> 右侧留着这一局的行动记录；点「重新随机开局」可以换两队宝可梦再打三场单打。';return}
+      const p=active('player'),o=active('foe');
+      if(state.awaitingSwitch){
+        const fainted=active('player'),pick=state.forced;
+        if(pick){const t=pick.target;el.innerHTML=`<b>需要换人。</b> ${fainted.name}已经倒下，换人不消耗回合。按「换上后的输出 − 对手对它的风险 × 自身价值」评分，建议换上 <b>${t.name}</b>：对 ${o.name} 最高约 ${pick.threatDmg} 点伤害，接下对手最猛一招约 ${pick.incomingDmg} 点、预计剩 ${Math.max(0,t.hp-pick.incomingDmg)} / ${t.maxhp} HP（评分 ${pick.score.toFixed(2)}）。点上方金色边框的队伍位即可换上。`;return}
+        el.innerHTML=`<b>需要换人。</b> ${fainted.name}已经倒下，请从上方我方队伍里点一只待命宝可梦上场，再继续下一回合。`;return;
+      }
+      const plan=state.plan;
+      if(!plan){el.textContent='暂无可评估的行动。';return}
+      if(plan.kind==='switch'){
+        const t=plan.target,risk=plan.incomingDmg;
+        el.innerHTML=`<b>评分建议换上 ${t.name}。</b> 这是按压缩包修正后的口径逐项打分后的最高项（${plan.score.toFixed(2)} 分）。<br>${t.name}上场后打 ${o.name} 最高约 ${plan.threatDmg} 点；对手当前最猛的一招如果打在 ${t.name} 身上约 ${risk} 点，估计还能剩 ${Math.max(0,t.hp-risk)} / ${t.maxhp} HP。${plan.threatDmg>=o.hp?'换上后有希望反手击倒对手。':''}<br>换人要交出这一回合的出手权，评分里已扣掉这段代价（${plan.freeTurn.toFixed(2)} 分）；留在场上按最优招式约 ${plan.bestMoveScore===null?'无可用招式':plan.bestMoveScore.toFixed(2)+' 分'}，换人约 ${plan.score.toFixed(2)} 分。<br>点上方金色边框的「${t.name}」即可换上，它会在本回合先吃对手一招；也可以不采纳，直接选招式留场。`;
+        return;
+      }
+      const m=p.moves[plan.moveIndex];
+      if(!m){el.textContent='暂无可评估的行动。';return}
+      let body='';
+      if(m.power){
+        const mul=typeMul(m.type,o),multihit=m.en==='Scale Shot'?'，多段按平均 3.1 段折算':'';
+        body=`${m.type}属性，按官方招式数据估算约 <b>${plan.dmg}</b> 点伤害（属性一致、道具、特性、会心期望${multihit}都已计入）；${labelMultiplier(mul)}。`;
+        if(plan.willKO)body+=` 这一击的期望足以击倒 ${o.name}，直接拿到击倒收益。`;else if(plan.maybeKO)body+=` ${o.name}已进入残血区间，此招达到其当前 HP 的七成，评分给予“很可能收残”加分。`;
+        if(plan.iDie)body+=` <b>但对手有先于此招的行动能击倒 ${p.name}，本回合这招实际打不出来，伤害收益记 0 并计入倒下成本。</b>`;
+        if(plan.note==='contact-recoil')body+=` 它是接触招式，会触发对手粗糙皮肤的反伤，评分已扣掉这部分代价。`;
+        if(m.en==='Sucker Punch')body+=` 突袭需要对手先选攻击招式；评分按对手可能换人或出变化招的概率打了折。`;
+      }else if(plan.utilityTag==='setup'){
+        body=`剑舞把攻击提高 2 级，评分会乘以对手可能换人的窗口价值，并检查自身能否撑住、能否先手。`;
+      }else if(plan.utilityTag==='heal'){
+        body=`回复类招式的价值取决于当前血量比例；残血时使用能把自己拉回安全线。`;
+      }else if(plan.utilityTag==='setup(x)'){body=`强化看似能涨攻击，但当前对手能击倒或更快，评分已把失败风险与战略价值成本扣掉；如果它仍排第一，说明其余选项更差。`;}
+      const order=p.stats.spe>=o.stats.spe?'我方基础速度更快':'对手基础速度更快';
+      el.innerHTML=`评分最高的是 <b>${m.name}</b>（${plan.score.toFixed(2)} 分）。${body}<br>先后手：${order}（${p.stats.spe} 对 ${o.stats.spe}）；此招先制度 ${plan.priority>0?'+'+plan.priority:plan.priority}。对手 ${o.name} 当前打 ${p.name} 最高约 ${plan.oppDmg} 点${plan.oppKO?'，已够击倒我方':''}；评分按对手能否先打出这招来扣风险。<br>对手场上：<b>${o.name}</b>（剩 ${o.hp} / ${o.maxhp} HP，${aliveCount('foe')} 只可战）。`;
+    }
+
+    function renderBars(){
+      for(const [side,prefix] of [['player','p'],['foe','o']]){
+        const p=active(side),percent=Math.max(0,p.hp/p.maxhp*100),el=document.querySelector(`#${prefix}bar`);
+        el.style.width=percent+'%';el.className='fill'+(percent<25?' low':percent<55?' warn':'');
+        document.querySelector(`#${prefix}hp`).textContent=`${p.hp} / ${p.maxhp}`;
+      }
+    }
+
+    function render(){
+      const pa=active('player'),fa=active('foe'),canAct=!state.ended&&!state.awaitingSwitch;
+      const plan=canAct?aiPlan('player'):null;
+      const forced=state.awaitingSwitch?aiForced('player'):null;
+      state.plan=plan;state.forced=forced;
+      const suggested=plan&&plan.kind==='switch'?plan.index:forced?forced.index:-1;
+      document.body.classList.toggle('battle-ended',state.ended);
+      document.querySelector('#player-card').innerHTML=cardHTML(pa,'player')+partyHTML('player',suggested);
+      document.querySelector('#foe-card').innerHTML=cardHTML(fa,'foe')+partyHTML('foe');
+      document.querySelectorAll('#player-party [data-switch]:not(:disabled)').forEach(b=>b.addEventListener('click',()=>switchPlayer(Number(b.dataset.switch))));
+      const phase=state.ended?'对战结束':state.awaitingSwitch?'等待我方换人':'3v3 单打进行中';
+      document.querySelector('#turn-label').textContent=`回合 ${state.turn} · ${phase}`;
+      const top=canAct&&plan&&plan.kind==='move'?plan.moveIndex:-1;
+      document.querySelector('#moves').innerHTML=pa.moves.map((m,i)=>`<button type="button" class="move ${i===top?'recommended':''}" data-move="${i}" data-type="${m.type}" ${canAct?'':'disabled'}><span class="move-icon" aria-hidden="true"><i class="type-icon"></i></span><span class="move-box"><span class="move-name">${m.name}</span><span class="move-data"><span class="move-power">威力 <b>${m.power||'—'}</b></span><span class="move-cat">${m.cat}</span></span><span class="move-en">${m.en}</span></span></button>`).join('');
+      if(canAct)document.querySelectorAll('[data-move]').forEach(b=>b.addEventListener('click',()=>playMove(Number(b.dataset.move))));
+      document.querySelector('#action-title').textContent=state.ended?'本局收场':state.awaitingSwitch?'换人上场':plan&&plan.kind==='switch'?'建议换人':'建议出招';
+      document.querySelector('#action-hint').textContent=state.ended?'这一局已经结束。右侧留下了行动记录，可以重新随机开局再来一场。':state.awaitingSwitch?`${forced?`评分建议换上「${forced.target.name}」，金色边框已经标出；也可以`:''}从上方点一只待命的宝可梦换上，换人不消耗回合。`:plan&&plan.kind==='switch'?`评分建议换上「${plan.target.name}」：它接招与反打的总账更好。点上方金色边框的推荐队伍位即可换人；也可以无视建议，直接选一个招式留在场上。`:`金色边框标出的是评分最高的招式${plan&&plan.kind==='move'?`「${pa.moves[plan.moveIndex].name}」`:''}。右侧写了伤害估算与先后手依据；也可以点上方「待命」的队友主动换人，换人会消耗本回合。`;
+      renderBars();reason();renderLog();
+      const ending=document.querySelector('#ending');
+      if(state.ended){
+        ending.style.display='block';ending.className='ending '+(state.winner==='player'?'win':state.winner==='foe'?'lose':'');
+        ending.textContent=state.winner==='player'?`胜利！我方还剩 ${aliveCount('player')} 只宝可梦，对手三只全部倒下。`:state.winner==='foe'?`惜败。我方三只宝可梦全部倒下，对手还剩 ${aliveCount('foe')} 只。点「重新随机开局」再战一场。`:state.drawReason==='cap'?'平局。打到 200 回合仍未分出胜负，本局按平局计。点「重新随机开局」再战一场。':'平局。双方最后的宝可梦同时倒下。点「重新随机开局」再战一场。';
+      }else if(state.awaitingSwitch){
+        ending.style.display='block';ending.className='ending';
+        ending.textContent=`${pa.name}倒下了。请从上方我方队伍中换上下一只宝可梦，换人不消耗回合。`;
+      }else{ending.style.display='none';ending.className='ending';ending.textContent=''}
+    }
+
+    function useMove(side,m){
+      const p=active(side),o=active(other(side)),who=sideCN(side);
+      state.lastMove=Object.assign({},state.lastMove,{[side]:toId(m.en)});
+      if(m.power>0&&m.type==='水'&&o.ability==='引水'){o.boost=Math.min(4,o.boost+1);log(`${who}的${p.name}使用${m.name}，${o.name}的引水特性吸收了水流，特攻上升了。`);return}
+      if(m.effect==='boost'){if(p.hp<=0)return;p.boost=Math.min(4,p.boost+2);log(`${who}的${p.name}使用${m.name}，攻击上升了。`);return}
+      if(m.effect==='heal'){if(p.hp<=0)return;const healed=Math.min(p.maxhp-p.hp,Math.floor(p.maxhp*.5));p.hp+=healed;log(healed?`${who}的${p.name}使用${m.name}，恢复了 ${healed} 点 HP。`:`${who}的${p.name}使用${m.name}，但 HP 已经满了。`);return}
+      if(p.hp<=0||o.hp<=0)return;
+      const mul=typeMul(m.type,o);
+      if(mul===0){log(`${who}的${p.name}使用${m.name}，对${o.name}没有效果。`);return}
+      const result=applyDamage(side,m);
+      if(result.amount<=0){log(`${who}的${p.name}使用${m.name}，对${o.name}没有造成伤害。`);return}
+      log(`${who}的${p.name}使用${m.name}，${labelMultiplier(mul)}，造成 ${result.amount} 点伤害。`);
+      if(result.recoil>0)log(`${who}的${p.name}受到粗糙皮肤反伤 ${result.recoil} 点。`);
+      markFaint(other(side));markFaint(side);
+    }
+
+    function finishTurn(){
+      const pa=active('player'),fa=active('foe');
+      if(pa.hp<=0)markFaint('player');if(fa.hp<=0)markFaint('foe');
+      const pAlive=aliveCount('player'),fAlive=aliveCount('foe');
+      if(pAlive===0||fAlive===0){
+        state.ended=true;state.winner=pAlive>0?'player':fAlive>0?'foe':'draw';state.awaitingSwitch=false;
+        log(state.winner==='player'?'对手三只宝可梦全部倒下，我方获胜！':state.winner==='foe'?'我方三只宝可梦全部倒下，对手获胜。':'双方最后的宝可梦同时倒下，平局。');
+        state.turn++;if(onlineReady)window.RL_ONLINE.settle(state);render();if(onlineReady&&!shadowTraining&&opponentMode==='archive')runShadowTraining();return;
+      }
+      if(state.turn>=200){
+        state.ended=true;state.winner='draw';state.drawReason='cap';state.awaitingSwitch=false;
+        log('200 回合仍未分出胜负，本局按平局计。');
+        state.turn++;if(onlineReady)window.RL_ONLINE.settle(state);render();if(onlineReady&&!shadowTraining&&opponentMode==='archive')runShadowTraining();return;
+      }
+      if(fa.hp<=0){const next=aiForced('foe');if(next&&next.model==='rl'&&onlineReady)window.RL_ONLINE.recordDecision(state,next,true);state.foe.active=next?next.index:state.foe.team.findIndex(m=>m.hp>0);state.lastMove.foe=undefined;log(`对手派出了${active('foe').name}。`)}
+      if(pa.hp<=0){state.awaitingSwitch=true;log('我方场上已无宝可梦，请从上方队伍中选下一只出场。')}
+      recordHistory();state.turn++;if(onlineReady)window.RL_ONLINE.settle(state);render();
+    }
+
+    function recordHistory(){
+      const pa=active('player'),fa=active('foe');
+      state.history.push({playerId:toId(pa.en),foeId:toId(fa.en),playerHp:pa.hp,foeHp:fa.hp,playerMax:pa.maxhp,foeMax:fa.maxhp});
+      if(state.history.length>12)state.history.shift();
+    }
+
+    function chooseFoeAction(){
+      const action=aiPlan('foe');
+      if(!action)return null;
+      if(action.model==='rl'&&onlineReady)window.RL_ONLINE.recordDecision(state,action,false);
+      return action.kind==='switch'?{kind:'switch',index:action.index,target:action.target,plan:action}:{kind:'move',move:active('foe').moves[action.moveIndex],plan:action};
+    }
+    function foeSwitchIn(index){
+      const outgoing=active('foe'),incoming=state.foe.team[index];
+      outgoing.boost=0;state.foe.active=index;state.lastMove.foe=undefined;
+      log(`对手收回${outgoing.name}，换上了${incoming.name}（判断换上后对位更有利）。`);
+    }
+
+    function playMove(index){
+      if(state.ended||state.awaitingSwitch)return;
+      const p=active('player'),f=active('foe'),m=p.moves[index];
+      if(!m||p.hp<=0||f.hp<=0)return;
+      const action=chooseFoeAction();
+      if(!action)return;
+      if(action.kind==='switch'){
+        log(`我方选择 ${m.name}；对手判断换人更优（${planTag(action.plan)}）。`);
+        foeSwitchIn(action.index);useMove('player',m);finishTurn();return;
+      }
+      const enemy=action.move;
+      const pFirst=(m.priority||0)>(enemy.priority||0)||(m.priority||0)===(enemy.priority||0)&&p.stats.spe>=f.stats.spe;
+      log(`我方选择 ${m.name}；对手选择 ${enemy.name}（${planTag(action.plan)}，${choiceReason(f,p,enemy)}）。`);
+      const order=pFirst?[['player',m],['foe',enemy]]:[['foe',enemy],['player',m]];
+      for(const [side,move] of order){if(active('player').hp<=0||active('foe').hp<=0)break;useMove(side,move)}
+      finishTurn();
+    }
+
+    function switchPlayer(index){
+      if(state.ended||index===state.player.active)return;
+      const outgoing=active('player'),target=state.player.team[index];
+      if(!target||target.hp<=0)return;
+      if(state.awaitingSwitch){
+        state.player.active=index;state.awaitingSwitch=false;state.lastMove.player=undefined;
+        log(`我方派出了${target.name}。`);render();return;
+      }
+      if(outgoing.hp<=0)return;
+      outgoing.boost=0;
+      log(`我方收回${outgoing.name}，换上了${target.name}。`);
+      state.player.active=index;state.lastMove.player=undefined;
+      /* 我方主动换人时，对手趁换人空隙出招，不再跟着换人，避免双方无限互切。 */
+      const foe=active('foe'),after=aiPlan('foe'),bestMove=after&&after.ranked.find(o=>o.kind==='move');
+      const enemy=bestMove?foe.moves[bestMove.moveIndex]:foe.moves.reduce((a,b)=>estimated(foe,target,b)>estimated(foe,target,a)?b:a,foe.moves[0]);
+      if(after&&after.model==='rl'&&bestMove&&onlineReady)window.RL_ONLINE.recordDecision(state,bestMove,false);
+      log(`对手选择 ${enemy.name}（${after&&after.model==='rl'?'RL 模型在换人空档选择攻击招式，':''}${choiceReason(foe,target,enemy)}）。`);
+      useMove('foe',enemy);finishTurn();
+    }
+
+    function newGame(){
+      if(window.RL_ONLINE)window.RL_ONLINE.abort();
+      const order=[...roster];for(let i=order.length-1;i>0;i--){const j=randInt(0,i);[order[i],order[j]]=[order[j],order[i]]}
+      state={turn:1,player:{team:order.slice(0,3).map(makeMon),active:0},foe:{team:order.slice(3).map(makeMon),active:0},ended:false,winner:null,drawReason:null,awaitingSwitch:false,logs:[],plan:null,forced:null,lastMove:{},history:[]};
+      log(`新的一局：我方派出${state.player.team.map(p=>p.name).join('、')}，对手派出${state.foe.team.map(p=>p.name).join('、')}。六只宝可梦随机分成两队，每队三只；全部倒下前，场上宝可梦可以由队友接替。本局对手：${opponentMode==='rl'?'可自动在线学习的 RL 模型':'压缩包规则评分（终局自动补一局 RL 自练）'}。`);
+      recordHistory();
+      render();
+    }
+
+    /* 规则评分只用于对照：它不产生 RL 的动作轨迹，所以终局后自动补一局
+       RL 对 ArchiveAI 的自练（同一套页面引擎，不渲染中间过程），照常更新权重。 */
+    function runShadowTraining(){
+      if(shadowTraining||!onlineReady||!rlReady)return;
+      shadowTraining=true;
+      const outerState=state,outerMode=opponentMode,outerRender=render;
+      try{
+        opponentMode='rl';
+        render=()=>{};
+        newGame();
+        let guard=0;
+        while(!state.ended&&guard<260){
+          const choice=aiPlan('player');
+          if(!choice)break;
+          if(choice.kind==='switch')switchPlayer(choice.index);else playMove(choice.moveIndex);
+          if(state.awaitingSwitch){
+            const next=state.player.team.findIndex(p=>p.hp>0);
+            if(next<0)break;
+            state.player.active=next;state.awaitingSwitch=false;state.lastMove.player=undefined;
+            log(`我方派出了${state.player.team[next].name}。`);
+          }
+          guard++;
+        }
+        if(!state.ended)window.RL_ONLINE.abort();
+      }catch(err){window.__shadowTrainingError=String(err);try{window.RL_ONLINE.abort()}catch(_){}}
+      finally{
+        opponentMode=outerMode;state=outerState;render=outerRender;shadowTraining=false;
+        render();
+      }
+    }
+
+    /* 音乐取自 Pokémon Showdown 的 BW Subway Trainer；低音量循环，拿到用户手势后再启动。 */
+    const bgm=document.querySelector('#battle-music'),musicBtn=document.querySelector('#music-toggle');
+    let musicWanted=true;bgm.volume=MUSIC_VOLUME;
+    function updateMusicButton(){
+      const playing=!bgm.paused&&!bgm.ended;let label;
+      if(!musicWanted)label='♪ 对战音乐 · 关';else if(playing)label='♪ 对战音乐 · 开';else if(bgm.error)label='♪ 对战音乐 · 不可用';else label='♪ 对战音乐 · 点击开启';
+      musicBtn.textContent=label;musicBtn.setAttribute('aria-pressed',playing?'true':'false');musicBtn.title=`宝可梦 Showdown · 对战音乐（音量 ${Math.round(MUSIC_VOLUME*100)}%）`;
+    }
+    async function startMusic(){if(!musicWanted||!bgm.paused)return;try{await bgm.play()}catch(err){/* 浏览器尚未允许自动播放，等玩家第一次点按或出招。 */}updateMusicButton()}
+    musicBtn.addEventListener('click',async()=>{if(bgm.paused){musicWanted=true;await startMusic()}else{musicWanted=false;bgm.pause()}updateMusicButton()});
+    bgm.addEventListener('play',updateMusicButton);bgm.addEventListener('pause',updateMusicButton);bgm.addEventListener('error',updateMusicButton);
+    document.querySelector('.board').addEventListener('pointerdown',e=>{if(musicWanted&&!e.target.closest('#music-toggle'))startMusic()},true);
+    document.querySelector('.board').addEventListener('keydown',e=>{if(musicWanted&&!e.target.closest('#music-toggle'))startMusic()},true);
+
+    document.querySelector('#new-game').addEventListener('click',()=>{newGame();if(musicWanted)startMusic()});
+    const opponentBtn=document.querySelector('#opponent-toggle'),modeLabel=document.querySelector('#battle-mode-label');
+    const learnBtn=document.querySelector('#learn-toggle'),onlineStatus=document.querySelector('#online-status'),learnReset=document.querySelector('#learn-reset');
+    function updateOnlineUI(){
+      if(!onlineReady){learnBtn.textContent='在线学习 · 不可用';learnReset.disabled=true;onlineStatus.textContent='在线学习模块未加载：RL 对手仍使用随站附带的固定权重。';return}
+      const online=window.RL_ONLINE,st=online.stats;
+      learnBtn.textContent='在线学习 · 自动开启';
+      learnBtn.setAttribute('aria-pressed','true');
+      learnBtn.title='自动常开，无需手动操作：每局结束都会更新一次 RL 权重并保存在本机。';
+      learnReset.disabled=!(st.games>0||st.updates>0);
+      onlineStatus.textContent=st.games>0?`在线学习自动运行：已自动学习 ${st.games} 局、更新权重 ${st.updates} 次 · RL 战绩 ${st.wins} 胜 ${st.losses} 负 ${st.draws} 平${online.storageOk?' · 已保存在本机':' · 浏览器不允许本地存档，本次有效'}`:'在线学习自动开启：每局结束都会更新一次权重并保存在本机；规则评分模式终局会自动补一局 RL 自练。';
+    }
+    if(onlineReady)window.RL_ONLINE.onChange=updateOnlineUI;
+    learnReset.addEventListener('click',()=>{if(!onlineReady)return;if(window.confirm('清除在线学习得到的权重与记录，恢复随站附带的 RL 模型？')){window.RL_ONLINE.reset();updateOnlineUI()}});
+    function updateOpponentButton(){
+      const rl=rlReady&&opponentMode==='rl';
+      opponentBtn.textContent=rl?'对手 AI · RL 模型':'对手 AI · 规则评分';
+      opponentBtn.setAttribute('aria-pressed',rl?'true':'false');
+      opponentBtn.title=rl?'当前：可自动在线学习的 RL 对手。点击切回压缩包规则评分作对照，终局同样会自动补一局 RL 自练。':'当前：压缩包规则评分对照。点击切回 RL 对手；本局终局也会自动补一局 RL 自练并更新权重。';
+      modeLabel.textContent=rl?'随机对战 · RL 对手 · 自动学习':'随机对战 · 规则评分对照 · 自动学习';
+    }
+    if(!rlReady){opponentBtn.disabled=true;opponentBtn.textContent='对手 AI · 规则评分';opponentBtn.title='RL 模型文件未加载，仍使用压缩包规则评分。'}
+    opponentBtn.addEventListener('click',()=>{
+      if(!rlReady)return;
+      opponentMode=opponentMode==='rl'?'archive':'rl';
+      updateOpponentButton();newGame();if(musicWanted)startMusic();
+    });
+    newGame();updateMusicButton();updateOpponentButton();updateOnlineUI();startMusic();
+  </script>
+</body>
+</html>

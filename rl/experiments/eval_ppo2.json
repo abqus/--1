@@ -1,0 +1,84 @@
+﻿{
+ "policy": "policy_ppo2.js",
+ "network": [
+  26,
+  20,
+  587
+ ],
+ "total": {
+  "games": 1500,
+  "wins": 554,
+  "losses": 637,
+  "draws": 20,
+  "cap": 289,
+  "winRate": 0.3693,
+  "score": 0.376
+ },
+ "perSeed": [
+  {
+   "games": 300,
+   "seed": 777,
+   "wins": 110,
+   "losses": 132,
+   "draws": 5,
+   "cap": 53,
+   "winRate": 0.3667,
+   "score": 0.375,
+   "avgSteps": 43.62,
+   "moves": 12422,
+   "switches": 663
+  },
+  {
+   "games": 300,
+   "seed": 5551,
+   "wins": 128,
+   "losses": 106,
+   "draws": 2,
+   "cap": 64,
+   "winRate": 0.4267,
+   "score": 0.43,
+   "avgSteps": 50.49,
+   "moves": 14524,
+   "switches": 622
+  },
+  {
+   "games": 300,
+   "seed": 4242,
+   "wins": 105,
+   "losses": 139,
+   "draws": 5,
+   "cap": 51,
+   "winRate": 0.35,
+   "score": 0.3583,
+   "avgSteps": 42.62,
+   "moves": 12104,
+   "switches": 683
+  },
+  {
+   "games": 300,
+   "seed": 2026,
+   "wins": 103,
+   "losses": 132,
+   "draws": 4,
+   "cap": 61,
+   "winRate": 0.3433,
+   "score": 0.35,
+   "avgSteps": 48.88,
+   "moves": 14011,
+   "switches": 652
+  },
+  {
+   "games": 300,
+   "seed": 31415,
+   "wins": 108,
+   "losses": 128,
+   "draws": 4,
+   "cap": 60,
+   "winRate": 0.36,
+   "score": 0.3667,
+   "avgSteps": 48.65,
+   "moves": 13961,
+   "switches": 635
+  }
+ ]
+}

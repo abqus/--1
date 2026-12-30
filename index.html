@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3eddf">
+  <meta name="description" content="人工智能概论课程作业主页：个人学习档案、MLP 参数实验与宝可梦 3v3 对战决策实验室。">
+  <title>课程手记 · 人工智能概论作业</title>
+  <style>
+    :root{color-scheme:dark;--bg:#07121f;--panel:#0c1b2b;--line:rgba(151,203,229,.16);--text:#eaf5ff;--muted:#91a8ba;--cyan:#5ee7f2;--blue:#7698ff;--lime:#bcf28a;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 78% 5%,#123452 0,transparent 34%),radial-gradient(ellipse at 8% 60%,#0d2b3d 0,transparent 34%),var(--bg);color:var(--text);font-family:Inter,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.7}.shell{width:min(1100px,calc(100% - 40px));margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}.brand{font:700 13px var(--mono);letter-spacing:.14em;color:var(--cyan);text-decoration:none}.nav{display:flex;gap:20px;color:var(--muted);font-size:13px}.nav a{color:inherit;text-decoration:none}.nav a:hover{color:var(--cyan)}.hero{padding:92px 0 62px;max-width:790px}.eyebrow,.label{color:var(--cyan);font:11px var(--mono);letter-spacing:.16em;text-transform:uppercase}.hero h1{font-size:clamp(42px,7vw,76px);letter-spacing:-.05em;line-height:1.08;margin:18px 0}.hero h1 span{color:var(--cyan)}.hero p{max-width:690px;color:#b5c7d6;font-size:17px}.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}.chip{padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:#c3d9e7;font:11px var(--mono)}.section{border-top:1px solid var(--line);padding:42px 0 72px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:22px;margin-bottom:24px}.section h2{font-size:clamp(26px,4vw,38px);line-height:1.2;margin:8px 0 0}.section-intro{max-width:440px;color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.assignment{position:relative;display:flex;flex-direction:column;min-height:300px;padding:25px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(145deg,rgba(17,38,57,.84),rgba(9,23,37,.78));text-decoration:none;color:var(--text);transition:transform .2s,border-color .2s,background .2s}.assignment:hover,.assignment:focus-visible{transform:translateY(-3px);border-color:rgba(94,231,242,.52);background:linear-gradient(145deg,rgba(18,48,68,.95),rgba(9,23,37,.88))}.assignment-top{display:flex;justify-content:space-between;gap:18px;align-items:center}.num{color:var(--cyan);font:12px var(--mono);letter-spacing:.12em}.status{padding:4px 9px;border:1px solid rgba(188,242,138,.3);border-radius:999px;color:var(--lime);font:10px var(--mono)}.assignment h3{font-size:23px;line-height:1.3;margin:28px 0 10px}.assignment p{color:var(--muted);margin:0}.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:24px}.tag{color:#a9c4d5;font:10px var(--mono);letter-spacing:.06em}.open{margin-top:19px;color:var(--cyan);font:12px var(--mono)}.note{color:var(--muted);font-size:13px;padding:18px 0 42px}.footer{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);font:11px var(--mono)}@media(max-width:700px){.topbar{align-items:flex-start;gap:15px;flex-direction:column}.nav{flex-wrap:wrap;gap:15px}.hero{padding:64px 0 44px}.section-head{display:block}.section-intro{margin-top:10px}.grid{grid-template-columns:1fr}.assignment{min-height:260px}.footer{display:block}.footer span{display:block;margin:4px 0}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.assignment{transition:none}}
+  </style>
+  <style>
+    :root{color-scheme:light;--bg:#f7f9ff;--panel:#fff;--line:rgba(90,119,170,.2);--text:#263953;--muted:#526b86;--cyan:#087f9f;--blue:#536ec4;--lime:#537b27}
+    body{background:radial-gradient(ellipse at 12% 8%,rgba(255,203,227,.65),transparent 32%),radial-gradient(ellipse at 82% 24%,rgba(185,220,255,.72),transparent 38%),linear-gradient(145deg,#fff 0%,#f4f7ff 52%,#fff4f9 100%);color:var(--text)}
+    .assignment{background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(239,246,255,.94));box-shadow:0 16px 44px rgba(76,104,159,.1)}.assignment:hover,.assignment:focus-visible{background:linear-gradient(145deg,#fff,#f1f7ff);border-color:rgba(8,127,159,.42)}.status{border-color:rgba(83,123,39,.3)}.tag{color:#536b86}.chip{color:#405a76}
+  </style>
+  <link rel="stylesheet" href="ink/theme.css">
+  <link rel="stylesheet" href="ink/decor.css">
+</head>
+<body class="page-index">
+  <div class="bg-decor" aria-hidden="true">
+<img class="stk edge-l" src="ink/stickers/landscape.svg" alt="" aria-hidden="true" draggable="false" style="--top:105px;--w:100px;--r:15deg;--dx:2px">
+<img class="stk edge-l" src="ink/stickers/koi.svg" alt="" aria-hidden="true" draggable="false" style="--top:416px;--w:112px;--r:3deg;--dx:0px">
+<img class="stk edge-l" src="ink/stickers/lotus.svg" alt="" aria-hidden="true" draggable="false" style="--top:742px;--w:113px;--r:7deg;--dx:0px">
+<img class="stk edge-l" src="ink/stickers/inkstone.svg" alt="" aria-hidden="true" draggable="false" style="--top:1032px;--w:121px;--r:-14deg;--dx:7px">
+<img class="stk edge-l" src="ink/stickers/crane.svg" alt="" aria-hidden="true" draggable="false" style="--top:1256px;--w:110px;--r:5deg;--dx:7px">
+<img class="stk edge-l" src="ink/stickers/bamboo.svg" alt="" aria-hidden="true" draggable="false" style="--top:1448px;--w:126px;--r:-10deg;--dx:5px">
+<img class="stk edge-r" src="ink/stickers/brush.svg" alt="" aria-hidden="true" draggable="false" style="--top:127px;--w:129px;--r:-12deg;--dx:3px">
+<img class="stk edge-r" src="ink/stickers/cloud.svg" alt="" aria-hidden="true" draggable="false" style="--top:428px;--w:117px;--r:7deg;--dx:8px">
+<img class="stk edge-r" src="ink/stickers/enso.svg" alt="" aria-hidden="true" draggable="false" style="--top:686px;--w:114px;--r:-5deg;--dx:4px">
+<img class="stk edge-r" src="ink/stickers/open-book.svg" alt="" aria-hidden="true" draggable="false" style="--top:988px;--w:107px;--r:15deg;--dx:3px">
+<img class="stk edge-r" src="ink/stickers/plum.svg" alt="" aria-hidden="true" draggable="false" style="--top:1318px;--w:112px;--r:8deg;--dx:4px">
+<img class="stk edge-r" src="ink/stickers/four-scrolls.svg" alt="" aria-hidden="true" draggable="false" style="--top:1478px;--w:132px;--r:4deg;--dx:4px">
+<img class="stk spot" src="ink/stickers/notebook.svg" alt="" aria-hidden="true" draggable="false" style="--top:166px;--left:calc(50% + 304px);--w:115px;--r:-10deg">
+<img class="stk spot" src="ink/stickers/neural-net.svg" alt="" aria-hidden="true" draggable="false" style="--top:103px;--left:calc(50% + 414px);--w:124px;--r:6deg">
+<img class="stk spot" src="ink/stickers/sword.svg" alt="" aria-hidden="true" draggable="false" style="--top:301px;--left:calc(50% + 292px);--w:103px;--r:-12deg">
+<img class="stk spot" src="ink/stickers/poke-ball.svg" alt="" aria-hidden="true" draggable="false" style="--top:266px;--left:calc(50% + 395px);--w:108px;--r:10deg">
+  </div>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="index.html">课程手记</a>
+      <nav class="nav" aria-label="页面导航"><a href="#assignments">全部作业</a><a href="https://github.com/abqus/--1" target="_blank" rel="noreferrer">GitHub 仓库 ↗</a></nav>
+    </header>
+    <main>
+      <section class="hero">
+<img class="ink-art" src="ink/home.svg" alt="" aria-hidden="true">
+
+        <div class="eyebrow">人工智能概论 · 课程作业</div>
+        <h1>人工智能概论<br><span>课程作业</span></h1>
+        <p>这个网站收录了人工智能概论课程的三次作业：个人学习档案、XOR 参数实验，以及一只会看局面、通过实战不断学习的宝可梦对战对手。</p>
+        <div class="hero-meta"><span class="chip">学习档案</span><span class="chip">XOR 实验</span><span class="chip">3v3 对战</span><span class="chip">强化学习</span></div>
+      </section>
+      
+      <div class="sticker-strip index-a" aria-hidden="true"><img class="stk" src="ink/stickers/notebook.svg" alt="" aria-hidden="true" draggable="false" style="--wd:61px;--w:61px;--r:-11deg;--dy:-4px;--mx:3px"><img class="stk" src="ink/stickers/neural-net.svg" alt="" aria-hidden="true" draggable="false" style="--wd:68px;--w:68px;--r:7deg;--dy:7px;--mx:1px"><img class="stk" src="ink/stickers/poke-ball.svg" alt="" aria-hidden="true" draggable="false" style="--wd:59px;--w:59px;--r:-8deg;--dy:1px;--mx:4px"><img class="stk" src="ink/stickers/sword.svg" alt="" aria-hidden="true" draggable="false" style="--wd:63px;--w:63px;--r:12deg;--dy:-5px;--mx:2px"></div>
+<section class="section" id="assignments">
+        <div class="section-head"><div><div class="label">作业索引</div><h2>三份作业</h2></div><p class="section-intro">每份作业一个独立页面，打开就能使用。第三份作业把规则评分和强化学习放进了同一间对战实验室。</p></div>
+        <div class="grid">
+          <a class="assignment" href="homework-01.html" data-seal="壹">
+            <div class="assignment-top"><span class="num">作业 01</span><span class="status">学习档案</span></div>
+            <h3>个人 AI 学习档案</h3>
+            <p>孙辰的个人档案：课程仓库、AI 工具分工、对战辅助脚本，以及三张操作截图。</p>
+            <div class="tags"><span class="tag">学习档案</span><span class="tag">AI 工具</span><span class="tag">JavaScript</span></div>
+            <div class="open">进入第 1 次作业 ↗</div>
+          </a>
+          <a class="assignment" href="mlp-xor.html" data-seal="贰">
+            <div class="assignment-top"><span class="num">作业 02</span><span class="status">可交互</span></div>
+            <h3>MLP 参数学习实验室</h3>
+            <p>在 XOR 任务上调整训练轮数、切换输入样本，观察 2-2-1 网络的权重、偏置和损失变化。</p>
+            <div class="tags"><span class="tag">XOR</span><span class="tag">反向传播</span><span class="tag">Adam</span></div>
+            <div class="open">进入第 2 次作业 ↗</div>
+          </a>
+          <a class="assignment" href="homework-03.html" data-seal="叁">
+            <div class="assignment-top"><span class="num">作业 03</span><span class="status">可交互 · 3v3 · RL</span></div>
+            <h3>宝可梦对战决策实验室</h3>
+            <p>六只宝可梦随机分成两队，进行 3v3 单打。规则评分、强化学习对手和每局自动在线学习同时上场，还能回看一次 AI 训练的探究历程。</p>
+            <div class="tags"><span class="tag">宝可梦</span><span class="tag">3v3 对战</span><span class="tag">强化学习</span><span class="tag">AI 探究</span></div>
+            <div class="open">进入第 3 次作业 ↗</div>
+          </a>
+        </div>
+        <p class="note">课程说明、对战规则与训练记录见仓库 README。</p>
+      </section>
+
+      <div class="sticker-strip index-b" aria-hidden="true"><img class="stk" src="ink/stickers/brush.svg" alt="" aria-hidden="true" draggable="false" style="--wd:62px;--w:62px;--r:-12deg;--dy:5px;--mx:3px"><img class="stk" src="ink/stickers/plum.svg" alt="" aria-hidden="true" draggable="false" style="--wd:57px;--w:57px;--r:8deg;--dy:-4px;--mx:1px"><img class="stk" src="ink/stickers/inkstone.svg" alt="" aria-hidden="true" draggable="false" style="--wd:64px;--w:64px;--r:-7deg;--dy:2px;--mx:3px"><img class="stk" src="ink/stickers/landscape.svg" alt="" aria-hidden="true" draggable="false" style="--wd:58px;--w:58px;--r:13deg;--dy:-3px;--mx:2px"><img class="stk" src="ink/stickers/crane.svg" alt="" aria-hidden="true" draggable="false" style="--wd:66px;--w:66px;--r:-9deg;--dy:6px;--mx:1px"></div>
+
+    </main>
+    <footer class="footer"><span>人工智能概论 · 作业主页</span><span>三次作业 · 三个页面</span></footer>
+  </div>
+</body>
+</html>

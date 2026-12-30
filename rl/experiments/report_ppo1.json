@@ -1,0 +1,352 @@
+{
+  "episodes": [
+    {
+      "ep": 1024,
+      "trainWinrate": 0.165625,
+      "seconds": 2.178,
+      "lr": 0.0014007,
+      "entCoef": 0.014758750000000001,
+      "validation": {
+        "mode": "rl",
+        "games": 160,
+        "seeds": 5551,
+        "wins": 74,
+        "losses": 59,
+        "draws": 1,
+        "cap": 26,
+        "winRate": 0.4625,
+        "nonLossRate": 0.46875,
+        "avgSteps": 40.9875,
+        "moves": 6217,
+        "switches": 341
+      }
+    },
+    {
+      "ep": 2016,
+      "trainWinrate": 0.3703125,
+      "seconds": 6.646,
+      "lr": 0.0013015000000000001,
+      "entCoef": 0.01351875,
+      "validation": {
+        "mode": "rl",
+        "games": 160,
+        "seeds": 5551,
+        "wins": 66,
+        "losses": 53,
+        "draws": 3,
+        "cap": 38,
+        "winRate": 0.4125,
+        "nonLossRate": 0.43125,
+        "avgSteps": 55.25625,
+        "moves": 8488,
+        "switches": 353
+      }
+    },
+    {
+      "ep": 3008,
+      "trainWinrate": 0.3421875,
+      "seconds": 14.127,
+      "lr": 0.0012023000000000001,
+      "entCoef": 0.012278750000000001,
+      "validation": {
+        "mode": "rl",
+        "games": 160,
+        "seeds": 5551,
+        "wins": 51,
+        "losses": 76,
+        "draws": 4,
+        "cap": 29,
+        "winRate": 0.31875,
+        "nonLossRate": 0.34375,
+        "avgSteps": 44.65,
+        "moves": 6755,
+        "switches": 389
+      }
+    },
+    {
+      "ep": 4000,
+      "trainWinrate": 0.38125,
+      "seconds": 22.231,
+      "lr": 0.0011031,
+      "entCoef": 0.01103875,
+      "validation": {
+        "mode": "rl",
+        "games": 160,
+        "seeds": 5551,
+        "wins": 63,
+        "losses": 64,
+        "draws": 4,
+        "cap": 29,
+        "winRate": 0.39375,
+        "nonLossRate": 0.41875,
+        "avgSteps": 44.575,
+        "moves": 6778,
+        "switches": 354
+      }
+    },
+    {
+      "ep": 5024,
+      "trainWinrate": 0.359375,
+      "seconds": 30.901,
+      "lr": 0.0010007,
+      "entCoef": 0.00975875,
+      "validation": {
+        "mode": "rl",
+        "games": 160,
+        "seeds": 5551,
+        "wins": 67,
+        "losses": 57,
+        "draws": 4,
+        "cap": 32,
+        "winRate": 0.41875,
+        "nonLossRate": 0.44375,
+        "avgSteps": 48.09375,
+        "moves": 7351,
+        "switches": 344
+      }
+    },
+    {
+      "ep": 6016,
+      "trainWinrate": 0.39375,
+      "seconds": 39.98,
+      "lr": 0.0009015,
+      "entCoef": 0.00851875,
+      "validation": {
+        "mode": "rl",
+        "games": 160,
+        "seeds": 5551,
+        "wins": 57,
+        "losses": 64,
+        "draws": 1,
+        "cap": 38,
+        "winRate": 0.35625,
+        "nonLossRate": 0.3625,
+        "avgSteps": 55.28125,
+        "moves": 8509,
+        "switches": 336
+      }
+    },
+    {
+      "ep": 7008,
+      "trainWinrate": 0.3984375,
+      "seconds": 48.486,
+      "lr": 0.0008022999999999999,
+      "entCoef": 0.0072787500000000005,
+      "validation": {
+        "mode": "rl",
+        "games": 160,
+        "seeds": 5551,
+        "wins": 61,
+        "losses": 60,
+        "draws": 3,
+        "cap": 36,
+        "winRate": 0.38125,
+        "nonLossRate": 0.4,
+        "avgSteps": 52.9,
+        "moves": 8123,
+        "switches": 341
+      }
+    },
+    {
+      "ep": 8000,
+      "trainWinrate": 0.334375,
+      "seconds": 57.542,
+      "lr": 0.0007031,
+      "entCoef": 0.006038750000000001,
+      "validation": {
+        "mode": "rl",
+        "games": 160,
+        "seeds": 5551,
+        "wins": 61,
+        "losses": 60,
+        "draws": 3,
+        "cap": 36,
+        "winRate": 0.38125,
+        "nonLossRate": 0.4,
+        "avgSteps": 52.9,
+        "moves": 8123,
+        "switches": 341
+      }
+    },
+    {
+      "ep": 9024,
+      "trainWinrate": 0.3546875,
+      "seconds": 67.158,
+      "lr": 0.0006007000000000001,
+      "entCoef": 0.004758750000000001,
+      "validation": {
+        "mode": "rl",
+        "games": 160,
+        "seeds": 5551,
+        "wins": 63,
+        "losses": 57,
+        "draws": 1,
+        "cap": 39,
+        "winRate": 0.39375,
+        "nonLossRate": 0.4,
+        "avgSteps": 56.31875,
+        "moves": 8680,
+        "switches": 331
+      }
+    },
+    {
+      "ep": 10016,
+      "trainWinrate": 0.375,
+      "seconds": 76.243,
+      "lr": 0.0005015000000000001,
+      "entCoef": 0.003518750000000001,
+      "validation": {
+        "mode": "rl",
+        "games": 160,
+        "seeds": 5551,
+        "wins": 73,
+        "losses": 61,
+        "draws": 1,
+        "cap": 25,
+        "winRate": 0.45625,
+        "nonLossRate": 0.4625,
+        "avgSteps": 39.56875,
+        "moves": 5985,
+        "switches": 346
+      }
+    },
+    {
+      "ep": 11008,
+      "trainWinrate": 0.384375,
+      "seconds": 94.872,
+      "lr": 0.0004023000000000001,
+      "entCoef": 0.0022787500000000013,
+      "validation": {
+        "mode": "rl",
+        "games": 160,
+        "seeds": 5551,
+        "wins": 62,
+        "losses": 60,
+        "draws": 2,
+        "cap": 36,
+        "winRate": 0.3875,
+        "nonLossRate": 0.4,
+        "avgSteps": 53.28125,
+        "moves": 8198,
+        "switches": 327
+      }
+    },
+    {
+      "ep": 12000,
+      "trainWinrate": 0.359375,
+      "seconds": 115.134,
+      "lr": 0.0003031000000000001,
+      "entCoef": 0.0010387500000000015,
+      "validation": {
+        "mode": "rl",
+        "games": 160,
+        "seeds": 5551,
+        "wins": 72,
+        "losses": 65,
+        "draws": 3,
+        "cap": 20,
+        "winRate": 0.45,
+        "nonLossRate": 0.46875,
+        "avgSteps": 33.9875,
+        "moves": 5079,
+        "switches": 359
+      }
+    }
+  ],
+  "trainedEpisodes": 12000,
+  "seed": 20261222,
+  "algorithm": "PPO-clip + GAE(lambda) + learned MLP critic + entropy bonus + Adam",
+  "opponent": "ArchiveAI fixed rule bot during training",
+  "reward": "potential shaping + terminal win/loss; cap penalty for training truncation",
+  "hyper": {
+    "hidden": 24,
+    "criticHidden": 24,
+    "batchEpisodes": 32,
+    "ppoEpochs": 2,
+    "lr": 0.0015,
+    "criticLr": 0.003,
+    "gamma": 0.99,
+    "lambda": 0.95,
+    "clip": 0.2,
+    "entropy": [
+      0.016,
+      0.001
+    ],
+    "trainStepCap": 200,
+    "capPenalty": 0.12,
+    "validationGames": 160,
+    "validationSeed": 5551,
+    "evalGames": 300,
+    "evalSeed": 777
+  },
+  "bestValidation": {
+    "mode": "rl",
+    "games": 160,
+    "seeds": 5551,
+    "wins": 74,
+    "losses": 59,
+    "draws": 1,
+    "cap": 26,
+    "winRate": 0.4625,
+    "nonLossRate": 0.46875,
+    "avgSteps": 40.9875,
+    "moves": 6217,
+    "switches": 341,
+    "score": 0.465625,
+    "episode": 1024
+  },
+  "eval": {
+    "rlGreedy": {
+      "mode": "rl",
+      "games": 300,
+      "seeds": 777,
+      "wins": 104,
+      "losses": 133,
+      "draws": 5,
+      "cap": 58,
+      "winRate": 0.3466666666666667,
+      "nonLossRate": 0.36333333333333334,
+      "avgSteps": 46.906666666666666,
+      "moves": 13393,
+      "switches": 679
+    },
+    "randomPolicy": {
+      "mode": "random",
+      "games": 300,
+      "seeds": 777,
+      "wins": 7,
+      "losses": 293,
+      "draws": 0,
+      "cap": 0,
+      "winRate": 0.023333333333333334,
+      "nonLossRate": 0.023333333333333334,
+      "avgSteps": 12.913333333333334,
+      "moves": 2746,
+      "switches": 1128
+    }
+  },
+  "evalProtocol": {
+    "fixedOpponent": "ArchiveAI",
+    "evaluationGames": 300,
+    "evalSeed": 777,
+    "stepCap": 200,
+    "validationGames": 160,
+    "validationSeed": 5551,
+    "note": "checkpoint selected by separate validation seed; eval seed only used at end"
+  },
+  "training": {
+    "episodes": 12000,
+    "totalSteps": 498871,
+    "totalDecisions": 498871,
+    "seconds": 121.869,
+    "selectedEpisode": 1024,
+    "validationScore": 0.465625
+  },
+  "network": {
+    "input": 26,
+    "hidden": 24,
+    "residualLinear": true,
+    "policyParameters": 699,
+    "criticParameters": 299
+  }
+}
