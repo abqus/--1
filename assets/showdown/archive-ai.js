@@ -85,6 +85,23 @@
   const stageMul = (n) => n >= 0 ? (2 + n) / 2 : 2 / (2 - n);
   const itemOf = (mon) => ITEMS[mon.item] || {};
   const abilityKey = (name) => ABILITY_KEY[name] || toID(name);
+  const BOOST_ORDER = ['atk', 'def', 'spa', 'spd', 'spe'];
+  function bestBoostStat(stats) {
+    let top = 'atk';
+    for (const k of BOOST_ORDER.slice(1)) if (stats[k] > stats[top]) top = k;
+    return top;
+  }
+  /* 实战里由 entryEffects 写入 protoStat；没有该字段的旧调用方按晴天/携带物推断。 */
+  function protoStatFor(mon) {
+    if (!mon) return null;
+    if (typeof mon.protoStat === 'string') return mon.protoStat;
+    if (Object.prototype.hasOwnProperty.call(mon, 'protoStat')) return null;
+    if (mon._weather === 'sun' || itemOf(mon).key === 'boosterenergy') return bestBoostStat(mon.stats);
+    return null;
+  }
+  const stageFor = (mon, key) => mon && mon.boosts && typeof mon.boosts[key] === 'number'
+    ? mon.boosts[key]
+    : key === 'atk' && mon && typeof mon.boost === 'number' ? mon.boost : 0;
 
   function abilityDamageMul(att, move) {
     const ab = abilityKey(att.ability);
@@ -97,13 +114,12 @@
     if (ab === 'swarm' && hpFrac <= 1 / 3 && move.type === 'Bug') m *= 1.5;
     if (ab === 'technician' && move.basePower <= 60) m *= 1.5;
     if (ab === 'adaptability' && att.types.some((t) => TYPE_TO_EN[t] === move.type)) m *= 4 / 3;
-    /* 古代活性 / 夸克充能：晴天或携带驱劲能量时，最高能力对应方向 ×1.3（速度不参与增伤）。 */
-    if ((ab === 'protosynthesis' || ab === 'quarkdrive') && (att._weather === 'sun' || itemOf(att).key === 'boosterenergy')) {
-      const stats = att.stats;
-      const top = Math.max(stats.atk, stats.def, stats.spa, stats.spd, stats.spe);
+    /* 古代活性 / 夸克充能：看触发时选中的最高能力；速度档不参与增伤。 */
+    const proto = protoStatFor(att);
+    if ((ab === 'protosynthesis' || ab === 'quarkdrive') && proto) {
       const physical = move.category === 'Physical';
-      const key = physical ? (move.name === 'Body Press' ? 'def' : 'atk') : 'spa';
-      if (stats[key] === top) m *= 1.3;
+      const key = physical ? (toID(move.name) === 'bodypress' ? 'def' : 'atk') : 'spa';
+      if (proto === key) m *= 1.3;
     }
     const oa = OFFENSIVE[ab] || {};
     const flags = move.flags || {};
@@ -146,18 +162,17 @@
 
     const mid = toID(moveData.name);
     let atk;
-    if (mid === 'bodypress') atk = att.stats.def;
-    else if (mid === 'foulplay') atk = def.stats.atk;
-    else atk = (physical ? att.stats.atk : att.stats.spa) * stageMul(att.boost || 0);
+    if (mid === 'bodypress') atk = att.stats.def * stageMul(stageFor(att, 'def'));
+    else if (mid === 'foulplay') atk = def.stats.atk * stageMul(stageFor(def, 'atk'));
+    else atk = (physical ? att.stats.atk : att.stats.spa) * stageMul(stageFor(att, physical ? 'atk' : 'spa'));
     if (abilityKey(att.ability) === 'hugepower' && physical) atk *= 2;
-    const dfn = physical ? def.stats.def : def.stats.spd;
+    const dfn = (physical ? def.stats.def : def.stats.spd) * stageMul(stageFor(def, physical ? 'def' : 'spd'));
     const level = 50;
     const raw = Math.floor(Math.floor(Math.floor(2 * level / 5 + 2) * moveData.basePower * atk / Math.max(1, dfn)) / 50) + 2;
-    const stab = att.types.some((t) => TYPE_TO_EN[t] === move.type) ? 1.5 : 1;
-    const moveTypeCn = Object.keys(TYPE_TO_EN).find((k) => TYPE_TO_EN[k] === moveData.type);
+    const stab = att.types.some((t) => TYPE_TO_EN[t] === moveData.type) ? 1.5 : 1;
     const item = itemOf(att);
     let itemMul = item.dmg || 1;
-    if (item[moveTypeCn]) itemMul *= item[moveTypeCn];
+    if (item[moveData.type.toLowerCase()]) itemMul *= item[moveData.type.toLowerCase()];
     const abMul = abilityDamageMul(att, moveData);
     const critChance = moveData.willCrit ? 1 : 1 / 24;
     const critMul = (1 - critChance) + critChance * 1.5;
