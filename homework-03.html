@@ -159,7 +159,7 @@ body.page-battle .online-box{gap:5px 10px}
             <div class="rl-seal">RL<br>默认对手</div>
             <div><h3>浏览器里的强化学习小模型</h3><p>模型用 <b>REINFORCE</b> 在本地与规则 AI 练了 <b>8000 局</b>：输入 26 项局面特征，经 20 个隐藏单元给每个合法动作打分，取分数最高的一招或换人。固定种子复核 300 局：<b>胜 124 · 负 127 · 平 4</b>，另有 45 局到 200 步上限仍未分胜负；它与规则 AI 互有胜负，不是完整自博弈训练出来的强模型。<br>打开页面后，<b>对手行动和给你的出招、换人建议共用这 587 个权重</b>：轮到你时它从你的视角给合法动作打分，轮到对手时从对手视角打分。双方同时决定、同时揭示；你主动换人时对手只能针对换人前的场面定招，并不知道接替者，双方同时换人则都不受伤。<br><b>在线学习自动开启且无需手动切换</b>：每局结束立刻用这局的胜负与血量变化做一次小步策略梯度更新并自动保存，所以对手和给你的建议会一起变化。对手实际采用的招式，以及你实际采纳的最高分推荐，都会记入这次更新；你自由改选的别的招不会被冒充成策略的动作。点「对手 AI」可切回压缩包规则评分作对照（你的建议仍由 RL 给出）；规则模式每局结束也会自动补一局 RL 自练并更新权重。「清除在线学习记录」可随时退回随站附带的权重。</p><div class="online-box"><p class="online-status" id="online-status">在线学习自动开启：本局结束后会更新一次权重并保存在本机。</p><button type="button" class="learn-reset" id="learn-reset">清除在线学习记录</button></div></div>
           </aside>
-          <p class="note">网页里的对战是离线教学演示：出招、换人与强制上场的伤害估算和奖励评分，按压缩包修正后的 ps-play.js 移植到本地六只宝可梦的 3v3 规则，不连接 Pokémon Showdown 服务器；天气、太晶、场地等在本地未模拟的机制按中性处理。精灵动画与对战音乐素材取自 Pokémon Showdown；版本内容根据随附 CHANGELOG.md 整理。RL 初始权重来自随站附带的 <code>rl/train-rl.mjs</code> 与 <code>rl/training-report.json</code>；默认对手与玩家侧推荐共用同一套 RL 策略，规则评分只作为输入特征和数值解释。双方的出招与主动换人都是先独立决定、再同时揭示；对手若也在该回合换人，则双方都不受伤。双方仍有可战成员时，打到 200 回合按平局计。RL 在线学习自动运行、每局结束都会更新权重，只保存在你的浏览器内，不会上传对局或权重；「清除在线学习记录」可随时退回随站附带的权重。</p>
+          <p class="note">网页里的对战是离线教学演示：出招、换人与强制上场的伤害估算和奖励评分，按压缩包修正后的 ps-play.js 移植到本地六只宝可梦的 3v3 规则，不连接 Pokémon Showdown 服务器；天气、太晶、场地等在本地未模拟的机制按中性处理。已对本地阵容实际携带的 6 个特性、5 个道具做逐项结算；特性词为暖金色、道具词为浅青色并带下划线，悬停或聚焦可看具体效果，触发记录写在右下「决策记录」中。精灵动画与对战音乐素材取自 Pokémon Showdown；版本内容根据随附 CHANGELOG.md 整理。RL 初始权重来自随站附带的 <code>rl/train-rl.mjs</code> 与 <code>rl/training-report.json</code>；默认对手与玩家侧推荐共用同一套 RL 策略，规则评分只作为输入特征和数值解释。双方的出招与主动换人都是先独立决定、再同时揭示；对手若也在该回合换人，则双方都不受伤。双方仍有可战成员时，打到 200 回合按平局计。RL 在线学习自动运行、每局结束都会更新权重，只保存在你的浏览器内，不会上传对局或权重；「清除在线学习记录」可随时退回随站附带的权重。</p>
       </section>
       <section class="essay" id="reflection" aria-labelledby="reflection-title">
         <div class="essay-head">
@@ -207,6 +207,7 @@ body.page-battle .online-box{gap:5px 10px}
     </main>
     <footer class="footer"><span>人工智能概论 · 课程作业 03</span><span>宝可梦对战决策实验室</span></footer>
   </div>
+  <div id="fx-tip" class="fx-tip" role="tooltip" aria-hidden="true"></div>
   <audio id="battle-music" src="assets/showdown/audio/bw-subway-trainer.mp3" loop preload="auto"></audio>
   <script src="assets/showdown/archive-moves.js"></script>
   <script src="assets/showdown/archive-ai.js"></script>
@@ -231,9 +232,29 @@ body.page-battle .online-box{gap:5px 10px}
     const rlReady=!!(window.RL_AGENT&&window.RL_POLICY);
     const onlineReady=!!(rlReady&&window.RL_ONLINE);
     if(!rlReady)opponentMode='archive';
+    /* 只列本地六只宝可梦实际持有的特性、道具。常驻增伤不刷日志，但参与每次伤害计算。 */
+    const FX_INFO={
+      '粗糙皮肤':{kind:'ability',desc:'受到接触招式攻击时，攻击方损失其最大 HP 的 1/8。'},
+      '压迫感':{kind:'ability',desc:'对手每次使用招式消耗的 PP 翻倍。本演示不记录 PP，所以只公告效果，不改变出招或伤害。'},
+      '引水':{kind:'ability',desc:'受到水属性招式时不受伤害，并且特攻提高 1 级。'},
+      '古代活性':{kind:'ability',desc:'大晴天或携带驱劲能量时发动：除 HP 外最高的能力提高，攻击、防御、特攻、特防 ×1.3，速度 ×1.5。'},
+      '大将':{kind:'ability',desc:'我方每有一只宝可梦倒下，招式伤害提高 10%（最多计 5 只）；入场时已倒下的队友立即计入，在场期间队友倒下也会继续提高。'},
+      '猛火':{kind:'ability',desc:'HP 不高于最大 HP 的 1/3 时，火属性招式的威力提高至 1.5 倍。'},
+      '生命宝珠':{kind:'item',desc:'招式伤害 ×1.3；每次成功造成伤害后，自身损失最大 HP 的 10%。'},
+      '吃剩的东西':{kind:'item',desc:'每回合结束时回复最大 HP 的 1/16；已经倒下或 HP 已满时不回复。'},
+      '黑色眼镜':{kind:'item',desc:'恶属性招式的威力 ×1.2。常驻生效，不单独公告触发。'},
+      '木炭':{kind:'item',desc:'火属性招式的威力 ×1.2。常驻生效，不单独公告触发。'},
+      '驱劲能量':{kind:'item',desc:'入场时若古代活性尚未发动，则消耗它并发动古代活性：最高能力提高，攻击、防御、特攻、特防 ×1.3，速度 ×1.5。'},
+    };
+    const KIND_CN={ability:'特性',item:'道具'};
+    function fxTerm(name){
+      const info=FX_INFO[name];
+      if(!info)return String(name);
+      return `<span class="fx-term ${info.kind}" data-fx="${name}" data-kind="${KIND_CN[info.kind]}" data-tip="${info.desc}" tabindex="0">${name}</span>`;
+    }
 
     function stats(p){let out={};for(const k of Object.keys(chinese)){let core=Math.floor((2*p.base[k]+31+Math.floor(p.ev[k]/4))*50/100);if(k==='hp')out[k]=core+60;else{let n=1;if(p.natureKey==='adamant'&&k==='atk'||p.natureKey==='jolly'&&k==='spe'||p.natureKey==='impish'&&k==='def'||p.natureKey==='bold'&&k==='def'||p.natureKey==='timid'&&k==='spe')n=1.1;if(p.natureKey==='adamant'&&k==='spa'||p.natureKey==='jolly'&&k==='spa'||p.natureKey==='impish'&&k==='spa'||p.natureKey==='bold'&&k==='atk'||p.natureKey==='timid'&&k==='atk')n=.9;out[k]=Math.floor((core+5)*n)}}return out}
-    function makeMon(p){const m=structuredClone(p);m.iv={hp:31,atk:31,def:31,spa:31,spd:31,spe:31};m.stats=stats(m);m.maxhp=m.stats.hp;m.hp=m.maxhp;m.boost=0;m.fainted=false;return m}
+    function makeMon(p){const m=structuredClone(p);m.iv={hp:31,atk:31,def:31,spa:31,spd:31,spe:31};m.stats=stats(m);m.maxhp=m.stats.hp;m.hp=m.maxhp;m.boost=0;m.boosts={atk:0,def:0,spa:0,spd:0,spe:0,acc:0,eva:0};m.fainted=false;m.protoStat=null;m.protoUsed=false;m.usedItem='';m.fallen=0;return m}
     const active=side=>state[side].team[state[side].active];
     const aliveCount=side=>state[side].team.filter(p=>p.hp>0).length;
     function typeMul(type,def){return def.types.reduce((m,t)=>m*(chart[type]?.[t]??1),1)}
@@ -241,20 +262,35 @@ body.page-battle .online-box{gap:5px 10px}
     function defenseStat(p,m){return m.cat==='特殊'?p.stats.spd:p.stats.def}
     /* 评分层改为压缩包修正后的口径：招式、道具、特性、先制、接触反伤。 */
     const AI=window.ArchiveAI;
-    function aiOptsFor(p){
-      const team=state.player.team.indexOf(p)>=0?state.player.team:state.foe.team;
-      return {attackerFainted:team.filter(x=>x.hp<=0).length};
+    function faintedAllies(p){
+      const team=state.player.team.includes(p)?state.player.team:state.foe.team;
+      return team.filter(x=>x!==p&&x.hp<=0).length;
+    }
+    function aiOptsFor(p){return {attackerFainted:faintedAllies(p)};}
+    /* 大将不是只在入场时结算：在场时每多倒下一名队友，增伤档位继续上升并记入日志。 */
+    function refreshOverlordLogs(){
+      for(const side of ['player','foe']){
+        const p=active(side);if(!p||p.ability!=='大将'||p.hp<=0)continue;
+        const now=Math.min(5,faintedAllies(p));if(now>(p.fallen||0)){
+          p.fallen=now;log(`${sideCN(side)}的${fxTerm('大将')}效果提高：我方已倒下 ${now} 只，招式伤害提高 ${now*10}%。`);
+        }
+      }
     }
     function estimated(p,o,m){return (p&&o&&m&&m.power)?AI.damage(p,o,m,aiOptsFor(p)):0}
     function labelMultiplier(m){return m===0?'无效':m>=4?'4 倍弱点':m===2?'效果拔群':m<1?'效果不佳':'通常伤害'}
+    function resetVolatile(p){if(!p)return;p.boost=0;p.boosts={atk:0,def:0,spa:0,spd:0,spe:0,acc:0,eva:0};p.protoStat=null;p.fallen=0}
+    function stageLabel(n){return `${n>0?'+':'−'}${Math.abs(n)} 级`}
     function applyDamage(side,m){
       const p=active(side),o=active(other(side)),expected=estimated(p,o,m);
-      if(expected<=0)return {amount:0,recoil:0};
+      if(expected<=0)return {amount:0,recoil:0,orb:0,blaze:false};
+      const blaze=p.ability==='猛火'&&m.type==='火'&&m.power>0&&p.hp>0&&p.hp<=p.maxhp/3;
       let amount=randInt(Math.max(1,Math.floor(expected*.92)),Math.max(2,Math.ceil(expected*1.08)));
       amount=Math.min(o.hp,amount);o.hp=Math.max(0,o.hp-amount);
       let recoil=0;
       if(m.contact&&o.ability==='粗糙皮肤'&&p.hp>0){recoil=Math.max(1,Math.floor(p.maxhp/8));p.hp=Math.max(0,p.hp-recoil)}
-      return {amount,recoil};
+      let orb=0;
+      if(p.item==='生命宝珠'&&p.hp>0&&!m.effect){orb=Math.max(1,Math.floor(p.maxhp/10));p.hp=Math.max(0,p.hp-orb)}
+      return {amount,recoil,orb,blaze};
     }
     function strongestAttack(p,o){return p.moves.filter(m=>m.power>0).reduce((best,m)=>Math.max(best,estimated(p,o,m)),0)}
     function choiceReason(p,o,m){
@@ -281,11 +317,19 @@ body.page-battle .online-box{gap:5px 10px}
     /* 供评分与界面解释共用：moves 的外键是英文招式名，ARCHIVE_MOVES 键是 Showdown ID。 */
     function toId(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'')}
     function log(text){state.logs.push({turn:state.turn,text});if(state.logs.length>MAX_LOGS)state.logs.splice(0,state.logs.length-MAX_LOGS)}
-    function markFaint(side){const p=active(side);if(p.hp<=0&&!p.fainted){p.hp=0;p.fainted=true;p.boost=0;log(`${sideCN(side)}的${p.name}倒下了。`)}}
+    function markFaint(side){const p=active(side);if(p.hp<=0&&!p.fainted){p.hp=0;p.fainted=true;resetVolatile(p);log(`${sideCN(side)}的${p.name}倒下了。`)}}
+    function fxStatus(p){
+      const tags=[];
+      if(p.protoStat)tags.push(`${fxTerm('古代活性')} 已发动 · ${chinese[p.protoStat]}${p.protoStat==='spe'?' ×1.5':' ×1.3'}`);
+      if(p.ability==='大将'&&p.fallen>0)tags.push(`${fxTerm('大将')} 已发动 · 伤害 +${p.fallen*10}%`);
+      if(p.ability==='猛火'&&p.hp>0&&p.hp<=p.maxhp/3)tags.push(`${fxTerm('猛火')} 已触发 · 火招式威力 ×1.5`);
+      for(const k of ['atk','def','spa','spd','spe'])if(p.boosts[k])tags.push(`${chinese[k]} ${stageLabel(p.boosts[k])}`);
+      return tags.length?`<div class="fx-status">${tags.map(t=>`<span>${t}</span>`).join('')}</div>`:'';
+    }
 
     function cardHTML(p,side){
       const total=Object.values(p.ev).reduce((a,b)=>a+b,0),isPlayer=side==='player',dir=isPlayer?'ani-back':'ani',prefix=isPlayer?'p':'o';
-      return `<div class="mon-head"><div><div class="dex">${sideCN(side)} · ${p.dex} · 出战</div><h2>${p.name}</h2><div class="dex en">${p.en}</div></div></div><div class="types">${p.types.map(t=>`<span class="type" data-type="${t}"><i class="type-icon" aria-hidden="true"></i>${t}</span>`).join('')}</div><div class="visual"><img class="mon-sprite ${isPlayer?'is-back':'is-front'}" src="assets/showdown/${dir}/${p.id}.gif" alt="" aria-hidden="true" draggable="false" decoding="async"></div><div class="hp-row"><span>HP</span><span id="${prefix}hp">${p.hp} / ${p.maxhp}</span></div><div class="bar"><div class="fill" id="${prefix}bar"></div></div><div class="meta"><div><small>特性</small><b>${p.ability}</b></div><div><small>道具</small><b>${p.item}</b></div><div><small>性格</small><b>${p.nature}</b></div><div><small>等级</small><b>50</b></div></div><div class="stats"><strong>IV</strong> HP/Atk/Def/SpA/SpD/Spe：31 / 31 / 31 / 31 / 31 / 31<br><strong>EV</strong> ${Object.entries(p.ev).filter(([,v])=>v).map(([k,v])=>`${chinese[k]} ${v}`).join(' · ')} <span>（${total}/510）</span><br><strong>能力值</strong> ${Object.entries(p.stats).map(([k,v])=>`${chinese[k]} ${v}`).join(' · ')}</div>`;
+      return `<div class="mon-head"><div><div class="dex">${sideCN(side)} · ${p.dex} · 出战</div><h2>${p.name}</h2><div class="dex en">${p.en}</div></div></div><div class="types">${p.types.map(t=>`<span class="type" data-type="${t}"><i class="type-icon" aria-hidden="true"></i>${t}</span>`).join('')}</div><div class="visual"><img class="mon-sprite ${isPlayer?'is-back':'is-front'}" src="assets/showdown/${dir}/${p.id}.gif" alt="" aria-hidden="true" draggable="false" decoding="async"></div><div class="hp-row"><span>HP</span><span id="${prefix}hp">${p.hp} / ${p.maxhp}</span></div><div class="bar"><div class="fill" id="${prefix}bar"></div></div><div class="meta"><div><small>特性</small><b>${fxTerm(p.ability)}</b></div><div><small>道具</small><b>${p.item?fxTerm(p.item):p.usedItem?`${fxTerm(p.usedItem)} <span class="fx-used">已消耗</span>`:'无'}</b></div><div><small>性格</small><b>${p.nature}</b></div><div><small>等级</small><b>50</b></div></div><div class="stats"><strong>IV</strong> HP/Atk/Def/SpA/SpD/Spe：31 / 31 / 31 / 31 / 31 / 31<br><strong>EV</strong> ${Object.entries(p.ev).filter(([,v])=>v).map(([k,v])=>`${chinese[k]} ${v}`).join(' · ')} <span>（${total}/510）</span><br><strong>能力值</strong> ${Object.entries(p.stats).map(([k,v])=>`${chinese[k]} ${v}`).join(' · ')}</div>${fxStatus(p)}`;
     }
 
     function partyHTML(side,suggested=-1){
@@ -380,6 +424,7 @@ body.page-battle .online-box{gap:5px 10px}
     }
 
     function render(){
+      const fxTipNow=document.querySelector('#fx-tip');if(fxTipNow)fxTipNow.classList.remove('show');
       const pa=active('player'),fa=active('foe'),canAct=!state.ended&&!state.awaitingSwitch;
       const plan=canAct?aiPlan('player'):null;
       const forced=state.awaitingSwitch?aiForced('player'):null;
@@ -407,37 +452,67 @@ body.page-battle .online-box{gap:5px 10px}
       }else{ending.style.display='none';ending.className='ending';ending.textContent=''}
     }
 
+    /* 入场时的一次性/快照效果。只有真正发动或消耗的道具、需要公告的特性才写日志。 */
+    function entryEffects(side){
+      const p=active(side);if(!p||p.hp<=0)return;
+      const who=sideCN(side);
+      if(p.ability==='古代活性'&&!p.protoStat&&!p.protoUsed&&p.item==='驱劲能量'){
+        const best=['atk','def','spa','spd','spe'].reduce((a,k)=>p.stats[k]>p.stats[a]?k:a,'atk');
+        p.protoStat=best;p.protoUsed=true;p.usedItem=p.item;p.item='';
+        log(`${who}的${fxTerm('驱劲能量')}发生反应并被消耗；${who}的${fxTerm('古代活性')}发动：${chinese[best]}${best==='spe'?'提高至 1.5 倍':'提高至 1.3 倍'}。`);
+      }
+      if(p.ability==='大将'){
+        p.fallen=Math.min(5,faintedAllies(p));
+        if(p.fallen>0)log(`${who}的${fxTerm('大将')}发动：我方已倒下 ${p.fallen} 只，招式伤害提高 ${p.fallen*10}%。`);
+      }
+      if(p.ability==='压迫感')log(`${who}的${fxTerm('压迫感')}发动：对手每次使用招式的 PP 消耗加倍（本演示不追踪 PP）。`);
+    }
+    function applyResiduals(){
+      for(const side of ['player','foe']){
+        const p=active(side);if(!p||p.hp<=0||p.item!=='吃剩的东西'||p.hp>=p.maxhp)continue;
+        const healed=Math.min(p.maxhp-p.hp,Math.max(1,Math.floor(p.maxhp/16)));p.hp+=healed;
+        log(`${sideCN(side)}的${p.name}靠${fxTerm('吃剩的东西')}回复了 ${healed} 点 HP。`);
+      }
+    }
+
     function useMove(side,m){
-      const p=active(side),o=active(other(side)),who=sideCN(side);
+      const p=active(side),o=active(other(side)),who=sideCN(side),victim=sideCN(other(side));
       state.lastMove=Object.assign({},state.lastMove,{[side]:toId(m.en)});
-      if(m.power>0&&m.type==='水'&&o.ability==='引水'){o.boost=Math.min(4,o.boost+1);log(`${who}的${p.name}使用${m.name}，${o.name}的引水特性吸收了水流，特攻上升了。`);return}
-      if(m.effect==='boost'){if(p.hp<=0)return;p.boost=Math.min(4,p.boost+2);log(`${who}的${p.name}使用${m.name}，攻击上升了。`);return}
-      if(m.effect==='heal'){if(p.hp<=0)return;const healed=Math.min(p.maxhp-p.hp,Math.floor(p.maxhp*.5));p.hp+=healed;log(healed?`${who}的${p.name}使用${m.name}，恢复了 ${healed} 点 HP。`:`${who}的${p.name}使用${m.name}，但 HP 已经满了。`);return}
       if(p.hp<=0||o.hp<=0)return;
+      if(m.power>0&&m.type==='水'&&o.ability==='引水'){
+        const before=o.boosts.spa;if(before<6)o.boosts.spa=before+1;
+        log(`${who}的${p.name}使用${m.name}，${victim}的${o.name}的${fxTerm('引水')}发动：吸收水属性招式，不受伤害${before<6?'，特攻上升 1 级':''}。`);return;
+      }
+      if(m.effect==='boost'){p.boosts.atk=Math.min(6,p.boosts.atk+2);p.boost=p.boosts.atk;log(`${who}的${p.name}使用${m.name}，攻击上升 2 级。`);return}
+      if(m.effect==='heal'){const healed=Math.min(p.maxhp-p.hp,Math.floor(p.maxhp*.5));p.hp+=healed;log(healed?`${who}的${p.name}使用${m.name}，恢复了 ${healed} 点 HP。`:`${who}的${p.name}使用${m.name}，但 HP 已经满了。`);return}
       const mul=typeMul(m.type,o);
       if(mul===0){log(`${who}的${p.name}使用${m.name}，对${o.name}没有效果。`);return}
       const result=applyDamage(side,m);
       if(result.amount<=0){log(`${who}的${p.name}使用${m.name}，对${o.name}没有造成伤害。`);return}
       log(`${who}的${p.name}使用${m.name}，${labelMultiplier(mul)}，造成 ${result.amount} 点伤害。`);
-      if(result.recoil>0)log(`${who}的${p.name}受到粗糙皮肤反伤 ${result.recoil} 点。`);
+      if(result.blaze)log(`${who}的${p.name}的${fxTerm('猛火')}发动：HP 不高于 1/3，火属性招式威力提高至 1.5 倍。`);
+      if(result.recoil>0)log(`${who}的${p.name}受到${victim}的${o.name}的${fxTerm('粗糙皮肤')}反伤 ${result.recoil} 点 HP。`);
+      if(result.orb>0)log(`${who}的${p.name}受到${fxTerm('生命宝珠')}反噬，损失 ${result.orb} 点 HP。`);
       markFaint(other(side));markFaint(side);
     }
 
     function finishTurn(){
       const pa=active('player'),fa=active('foe');
       if(pa.hp<=0)markFaint('player');if(fa.hp<=0)markFaint('foe');
+      refreshOverlordLogs();
       const pAlive=aliveCount('player'),fAlive=aliveCount('foe');
       if(pAlive===0||fAlive===0){
         state.ended=true;state.winner=pAlive>0?'player':fAlive>0?'foe':'draw';state.awaitingSwitch=false;
         log(state.winner==='player'?'对手三只宝可梦全部倒下，我方获胜！':state.winner==='foe'?'我方三只宝可梦全部倒下，对手获胜。':'双方最后的宝可梦同时倒下，平局。');
         state.turn++;if(onlineReady)window.RL_ONLINE.settle(state);render();if(onlineReady&&!shadowTraining&&opponentMode==='archive')runShadowTraining();return;
       }
+      applyResiduals();
       if(state.turn>=200){
         state.ended=true;state.winner='draw';state.drawReason='cap';state.awaitingSwitch=false;
         log('200 回合仍未分出胜负，本局按平局计。');
         state.turn++;if(onlineReady)window.RL_ONLINE.settle(state);render();if(onlineReady&&!shadowTraining&&opponentMode==='archive')runShadowTraining();return;
       }
-      if(fa.hp<=0){const next=aiForced('foe');if(next&&next.model==='rl'&&onlineReady)window.RL_ONLINE.recordDecision(state,next,true);state.foe.active=next?next.index:state.foe.team.findIndex(m=>m.hp>0);state.lastMove.foe=undefined;log(`对手派出了${active('foe').name}。`)}
+      if(fa.hp<=0){const next=aiForced('foe');if(next&&next.model==='rl'&&onlineReady)window.RL_ONLINE.recordDecision(state,next,true);state.foe.active=next?next.index:state.foe.team.findIndex(m=>m.hp>0);state.lastMove.foe=undefined;log(`对手派出了${active('foe').name}。`);entryEffects('foe')}
       if(pa.hp<=0){state.awaitingSwitch=true;log('我方场上已无宝可梦，请从上方队伍中选下一只出场。')}
       recordHistory();state.turn++;if(onlineReady)window.RL_ONLINE.settle(state);render();
     }
@@ -456,8 +531,9 @@ body.page-battle .online-box{gap:5px 10px}
     }
     function foeSwitchIn(index){
       const outgoing=active('foe'),incoming=state.foe.team[index];
-      outgoing.boost=0;state.foe.active=index;state.lastMove.foe=undefined;
+      resetVolatile(outgoing);state.foe.active=index;state.lastMove.foe=undefined;
       log(`对手收回${outgoing.name}，换上了${incoming.name}（判断换上后对位更有利）。`);
+      entryEffects('foe');
     }
 
     function playMove(index){
@@ -490,7 +566,7 @@ body.page-battle .online-box{gap:5px 10px}
         /* 真人对局中，强制换人只用于界面建议，不计入策略轨迹；完整自博弈里双方都按策略换人，才记录这一手。 */
         if(onlineReady&&shadowTraining&&advice&&advice.model==='rl'&&advice.index===index)window.RL_ONLINE.recordDecision(state,advice,true,'player');
         state.player.active=index;state.awaitingSwitch=false;state.lastMove.player=undefined;
-        log(`我方派出了${target.name}。`);render();return;
+        log(`我方派出了${target.name}。`);entryEffects('player');render();return;
       }
       if(outgoing.hp<=0)return;
       /* 你按下推荐换上时，这一手也是共用策略在玩家侧真正执行的动作；在换人前局面记录。 */
@@ -500,9 +576,10 @@ body.page-battle .online-box{gap:5px 10px}
          对手看不到接替者；双方同时换人则谁都不挨打。 */
       const committed=chooseFoeAction();
       if(!committed)return;
-      outgoing.boost=0;
+      resetVolatile(outgoing);
       log(`我方收回${outgoing.name}，换上了${target.name}。`);
       state.player.active=index;state.lastMove.player=undefined;
+      entryEffects('player');
       if(committed.kind==='switch'){
         foeSwitchIn(committed.index);
         log('双方同时换人，本回合不造成伤害。');
@@ -518,6 +595,7 @@ body.page-battle .online-box{gap:5px 10px}
       const order=[...roster];for(let i=order.length-1;i>0;i--){const j=randInt(0,i);[order[i],order[j]]=[order[j],order[i]]}
       state={turn:1,player:{team:order.slice(0,3).map(makeMon),active:0},foe:{team:order.slice(3).map(makeMon),active:0},ended:false,winner:null,drawReason:null,awaitingSwitch:false,logs:[],plan:null,forced:null,lastMove:{},history:[]};
       log(`新的一局：我方派出${state.player.team.map(p=>p.name).join('、')}，对手派出${state.foe.team.map(p=>p.name).join('、')}。六只宝可梦随机分成两队，每队三只；全部倒下前，场上宝可梦可以由队友接替。本局对手：${opponentMode==='rl'?'可自动在线学习的 RL 模型':'压缩包规则评分（终局自动补一局 RL 自练）'}。`);
+      entryEffects('player');entryEffects('foe');
       recordHistory();
       render();
     }
@@ -551,6 +629,28 @@ body.page-battle .online-box{gap:5px 10px}
         render();
       }
     }
+
+    /* 特性/道具术语：鼠标移上去或键盘聚焦时，用 fixed 浮层显示效果，避免被日志的滚动容器裁掉。 */
+    const fxTip=document.querySelector('#fx-tip');let fxTipTarget=null;
+    function hideFxTip(){fxTipTarget=null;fxTip.classList.remove('show');fxTip.setAttribute('aria-hidden','true')}
+    function placeFxTip(el){
+      const gap=10,margin=10,r=el.getBoundingClientRect(),tw=fxTip.offsetWidth,th=fxTip.offsetHeight;
+      const left=Math.min(window.innerWidth-tw-margin,Math.max(margin,r.left+r.width/2-tw/2));
+      let top=r.top-th-gap;if(top<margin)top=Math.min(window.innerHeight-th-margin,r.bottom+gap);
+      fxTip.style.left=left+'px';fxTip.style.top=Math.max(margin,top)+'px';
+    }
+    function showFxTip(el){
+      if(!el||!el.dataset.tip)return;fxTipTarget=el;
+      fxTip.className='fx-tip show '+(el.classList.contains('item')?'item':'ability');
+      fxTip.innerHTML=`<span class="fx-tip-kind">${el.dataset.kind||'效果'}</span><strong>${el.dataset.fx}</strong><p>${el.dataset.tip}</p>`;
+      fxTip.setAttribute('aria-hidden','false');placeFxTip(el);
+    }
+    document.addEventListener('pointerover',e=>{const el=e.target.closest&&e.target.closest('.fx-term');if(el)showFxTip(el)});
+    document.addEventListener('pointerout',e=>{const el=e.target.closest&&e.target.closest('.fx-term');if(el&&(!e.relatedTarget||!el.contains(e.relatedTarget)))hideFxTip()});
+    document.addEventListener('focusin',e=>{const el=e.target.closest&&e.target.closest('.fx-term');if(el)showFxTip(el)});
+    document.addEventListener('focusout',e=>{if(e.target.closest&&e.target.closest('.fx-term'))hideFxTip()});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')hideFxTip()});
+    window.addEventListener('scroll',hideFxTip,true);window.addEventListener('resize',hideFxTip);
 
     /* 音乐取自 Pokémon Showdown 的 BW Subway Trainer；低音量循环，拿到用户手势后再启动。 */
     const bgm=document.querySelector('#battle-music'),musicBtn=document.querySelector('#music-toggle');
